@@ -1,4 +1,4 @@
-const CACHE_NAME = "canuto-v2";
+const CACHE_NAME = "canuto-v3";
 const CORE_ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./logo-canuto.jpg", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (event) => {
 
   // Network-first so returning users always see fresh prices & UI, with offline cache fallback
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((resp) => {
         if (resp && resp.status === 200) {
           const copy = resp.clone();
