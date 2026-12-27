@@ -1,5 +1,26 @@
 const CART_KEY = "tucuprecios_cart_v1";
 
+const STORE_META = {
+  carrefour: { abbr: "CF", bg: "#1d4ed8", ship: 4500, freeMin: 60000, pickupFree: true },
+  vea: { abbr: "VEA", bg: "#dc2626", ship: 4500, freeMin: 65000, pickupFree: true },
+  jumbo: { abbr: "JMB", bg: "#15803d", ship: 4900, freeMin: 70000, pickupFree: true },
+  masonline: { abbr: "CM", bg: "#0f766e", ship: 4200, freeMin: 55000, pickupFree: true },
+  portal_express: { abbr: "PRT", bg: "#0284c7", ship: 3000, freeMin: 45000, pickupFree: true },
+  capo: { abbr: "CAP", bg: "#b91c1c", ship: 0, freeMin: 0, pickupFree: true },
+  gomezpardo: { abbr: "GP", bg: "#b45309", ship: 0, freeMin: 0, pickupFree: true },
+  maxihogar: { abbr: "MX", bg: "#1e293b", ship: 8500, freeMin: 250000, pickupFree: true },
+  castillo: { abbr: "CAS", bg: "#0369a1", ship: 8500, freeMin: 250000, pickupFree: true },
+  fravega: { abbr: "FRV", bg: "#6d28d9", ship: 7500, freeMin: 200000, pickupFree: true },
+  samsung_ar: { abbr: "SAM", bg: "#0d1321", ship: 0, freeMin: 0, pickupFree: false },
+  mercadolibre_tucuman: { abbr: "ML", bg: "#ca8a04", ship: 0, freeMin: 0, pickupFree: true },
+  easy: { abbr: "ESY", bg: "#b91c1c", ship: 7900, freeMin: 180000, pickupFree: true },
+  giacosaycia: { abbr: "GIA", bg: "#334155", ship: 5000, freeMin: 120000, pickupFree: true },
+  farmaciasdelpueblo: { abbr: "FDP", bg: "#047857", ship: 2800, freeMin: 40000, pickupFree: true },
+  juleriaque: { abbr: "JUL", bg: "#be185d", ship: 3500, freeMin: 80000, pickupFree: true },
+  farmacity: { abbr: "FMC", bg: "#ea580c", ship: 4200, freeMin: 60000, pickupFree: false },
+  epic_ar: { abbr: "EPC", bg: "#111827", ship: 0, freeMin: 0, pickupFree: false },
+};
+
 const STORIES = [
   { id: "all", label: "Todas", svg: `<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>` },
   { id: "supermercados", label: "Supermercados", svg: `<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>` },
@@ -75,6 +96,7 @@ const state = {
   onlyCompared: false,
   onlySmtPickup: false,
   onlyCanasta: false,
+  cartPickupOnly: false,
   selectedDay: JS_DAY_TO_KEY[new Date().getDay()],
   storeFilter: "all",
   sortBy: "spread",
@@ -148,9 +170,27 @@ function renderDealCard(p) {
   const isFree = effectiveBest === 0;
   const hasOld = p.list_max && p.list_max > p.best_price;
 
-  const compareLine = p.store_count > 1
-    ? `<p class="deal-compare-note">Comparado en ${p.store_count} tiendas · Ahorrás ${formatARS(p.spread_ars)}</p>`
-    : "";
+  let compareBlock = "";
+  if (p.store_count > 1) {
+    const rows = p.offers.slice(0, 4).map((o, idx) => {
+      const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155" };
+      const bestCls = idx === 0 ? "is-best" : "";
+      const tag = idx === 0 ? " · Mejor" : "";
+      return `
+        <a class="store-compare-row ${bestCls}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="store-compare-left">
+            <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
+            <span>${escapeHtml(o.store_name)}${tag}</span>
+          </span>
+          <span class="store-compare-price">${formatARS(applyPromo(o.price))}</span>
+        </a>
+      `;
+    }).join("");
+    compareBlock = `
+      <p class="deal-compare-note">Mejor contra todos (${p.store_count} tiendas) · Ahorrás ${formatARS(p.spread_ars)}</p>
+      <div class="store-compare-list">${rows}</div>
+    `;
+  }
   const unitLine = p.unit_price && p.unit_label
     ? `<span class="deal-unit">(${formatARS(applyPromo(p.unit_price))} / ${p.unit_label})</span>`
     : "";
@@ -191,7 +231,7 @@ function renderDealCard(p) {
           ${trendBadge}
         </div>
         ${pickupLine}
-        ${compareLine}
+        ${compareBlock}
         ${altBox}
         <div class="deal-actions">
           <a class="btn-offer" href="${escapeHtml(bestOffer.url)}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
@@ -588,10 +628,68 @@ function renderCartDrawer() {
   }).join("");
 
   const saved = Math.max(0, worst - total);
+
+  // Single-store + shipping simulator
+  const storeTotals = {};
+  for (const p of items) {
+    for (const o of p.offers) {
+      if (!storeTotals[o.store_id]) {
+        storeTotals[o.store_id] = { store_id: o.store_id, store_name: o.store_name, subtotal: 0, count: 0 };
+      }
+      storeTotals[o.store_id].subtotal += applyPromo(o.price);
+      storeTotals[o.store_id].count += 1;
+    }
+  }
+
+  const rankedStores = Object.values(storeTotals)
+    .sort((a, b) => (b.count - a.count) || (a.subtotal - b.subtotal))
+    .slice(0, 4);
+
+  const simRows = rankedStores.map((st, idx) => {
+    const meta = STORE_META[st.store_id] || { abbr: st.store_name.slice(0, 3).toUpperCase(), bg: "#334155", ship: 4500, freeMin: 65000, pickupFree: true };
+    let shipCost = 0;
+    let shipLabel = "Envío gratis";
+    if (state.cartPickupOnly && meta.pickupFree) {
+      shipCost = 0;
+      shipLabel = "Retiro en sucursal ($0)";
+    } else if (meta.ship > 0) {
+      if (meta.freeMin > 0 && st.subtotal >= meta.freeMin) {
+        shipCost = 0;
+        shipLabel = `Envío gratis (supera ${formatARS(meta.freeMin)})`;
+      } else {
+        shipCost = meta.ship;
+        const falta = meta.freeMin > 0 ? ` · Gratis desde ${formatARS(meta.freeMin)}` : "";
+        shipLabel = `Envío est. ${formatARS(shipCost)}${falta}`;
+      }
+    }
+    const finalTotal = st.subtotal + shipCost;
+    const missing = items.length - st.count;
+    return `
+      <div class="sim-store-row ${idx === 0 ? "is-winner" : ""}">
+        <div class="sim-row-top">
+          <span class="store-compare-left">
+            <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
+            <span>${escapeHtml(st.store_name)} (${st.count}/${items.length})</span>
+          </span>
+          <span>${formatARS(finalTotal)}</span>
+        </div>
+        <div class="sim-row-sub">Productos ${formatARS(st.subtotal)} · ${shipLabel}${missing > 0 ? ` · Faltan ${missing}` : ""}</div>
+      </div>
+    `;
+  }).join("");
+
   footer.innerHTML = `
     <div class="cart-summary-box">
-      <div class="cart-total-row"><span>Total optimizado</span><span>${formatARS(total)}</span></div>
-      <p style="margin:0;color:var(--success);font-weight:600;">${saved > 0 ? `Ahorrás ${formatARS(saved)} comparando tiendas.` : "Mejor precio seleccionado."}</p>
+      <div class="cart-total-row"><span>Total optimizado (mezclando)</span><span>${formatARS(total)}</span></div>
+      <p style="margin:0;color:var(--success);font-weight:600;">${saved > 0 ? `Ahorrás ${formatARS(saved)} eligiendo el mejor precio por producto.` : "Mejor precio seleccionado."}</p>
+      <div class="sim-box">
+        <p class="sim-title">Simulador: si comprás todo en un lugar</p>
+        <label class="sim-toggle">
+          <input type="checkbox" id="cartPickupToggle" ${state.cartPickupOnly ? "checked" : ""} />
+          <span>Retirar en sucursal SMT ($0 envío)</span>
+        </label>
+        ${simRows}
+      </div>
     </div>
   `;
 }
@@ -763,6 +861,12 @@ function bindEvents() {
     if (e.target.id === "loadMoreBtn") {
       state.pageLimit += 24;
       renderProducts();
+      return;
+    }
+
+    if (e.target.id === "cartPickupToggle") {
+      state.cartPickupOnly = e.target.checked;
+      renderCartDrawer();
       return;
     }
 
