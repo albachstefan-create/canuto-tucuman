@@ -1,5 +1,56 @@
 const CART_KEY = "tucuprecios_cart_v1";
 const CLICKS_KEY = "canuto_clicks_v1";
+const FAV_STORES_KEY = "canuto_fav_stores_v1";
+const GEO_KEY = "canuto_geo_v1";
+
+const ZONES_SMT = {
+  centro: { label: "Centro SMT", lat: -26.8304, lon: -65.2038 },
+  norte: { label: "Barrio Norte", lat: -26.8185, lon: -65.2035 },
+  sur: { label: "Barrio Sur", lat: -26.8395, lon: -65.2070 },
+  yb: { label: "Yerba Buena", lat: -26.8167, lon: -65.3167 },
+};
+
+const STORE_COORDS = {
+  carrefour: [{ lat: -26.8438, lon: -65.2225 }, { lat: -26.8170, lon: -65.2910 }],
+  vea: [{ lat: -26.8260, lon: -65.2060 }, { lat: -26.8175, lon: -65.2850 }],
+  jumbo: [{ lat: -26.8145, lon: -65.2880 }],
+  masonline: [{ lat: -26.8225, lon: -65.2420 }],
+  portal_express: [{ lat: -26.8315, lon: -65.2090 }, { lat: -26.8410, lon: -65.2140 }],
+  capo: [{ lat: -26.8660, lon: -65.2080 }, { lat: -26.8290, lon: -65.2160 }],
+  gomezpardo: [{ lat: -26.8375, lon: -65.1950 }, { lat: -26.8160, lon: -65.2990 }],
+  maxihogar: [{ lat: -26.8300, lon: -65.2055 }],
+  castillo: [{ lat: -26.8312, lon: -65.2045 }],
+  fravega: [{ lat: -26.8288, lon: -65.2032 }],
+  easy: [{ lat: -26.8150, lon: -65.2890 }],
+  giacosaycia: [{ lat: -26.8260, lon: -65.2200 }],
+  farmaciasdelpueblo: [{ lat: -26.8295, lon: -65.2040 }, { lat: -26.8190, lon: -65.2050 }],
+  juleriaque: [{ lat: -26.8290, lon: -65.2015 }, { lat: -26.8150, lon: -65.2880 }],
+  mercadolibre_tucuman: [{ lat: -26.8305, lon: -65.2060 }],
+};
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function getStoreDistanceInfo(storeId) {
+  const coords = STORE_COORDS[storeId];
+  if (!coords) return { onlineOnly: true, label: "Solo envío / Online", walk: false, km: 999 };
+  if (!state.userGeo) return { onlineOnly: false, label: "", walk: false, km: 999 };
+  let minKm = Infinity;
+  for (const c of coords) {
+    const d = haversineKm(state.userGeo.lat, state.userGeo.lon, c.lat, c.lon);
+    if (d < minKm) minKm = d;
+  }
+  if (minKm <= 1.2) {
+    const m = Math.round(minKm * 1000 / 50) * 50;
+    return { onlineOnly: false, label: `A pie (${m || 100} m)`, walk: true, km: minKm };
+  }
+  return { onlineOnly: false, label: `${minKm.toFixed(1)} km`, walk: false, km: minKm };
+}
 
 const STORE_META = {
   carrefour: { abbr: "CF", bg: "#1d4ed8", ship: 4500, freeMin: 60000, pickupFree: true },
@@ -105,6 +156,8 @@ const state = {
   promo: { id: "none", label: "Sin promo", pct: 0 },
   cart: loadJson(CART_KEY, []),
   clicks: loadJson(CLICKS_KEY, {}),
+  favStores: loadJson(FAV_STORES_KEY, []),
+  userGeo: loadJson(GEO_KEY, null),
 };
 
 function recordClick(productId) {
@@ -185,8 +238,12 @@ function renderDealCard(p) {
   const rows = p.offers.slice(0, 4).map((o, idx) => {
     const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155", ship: 0, freeMin: 0, pickupFree: true };
     const isBest = p.store_count > 1 && idx === 0;
+    const isFav = state.favStores.includes(o.store_id);
     const bestCls = isBest ? "is-best" : "";
     const tag = isBest ? " · Mejor" : (o.store_id === "capo" ? " · Folleto" : "");
+    const favStar = isFav ? " ★" : "";
+    const geo = getStoreDistanceInfo(o.store_id);
+    const geoHtml = geo.label ? `<span class="geo-badge ${geo.walk ? "is-walk" : ""}">${escapeHtml(geo.label)}</span>` : "";
     const shipInfo = meta.ship > 0
       ? `Envío est. ${formatARS(meta.ship)}${meta.freeMin > 0 ? ` (gratis desde ${formatARS(meta.freeMin)})` : ""}${meta.pickupFree ? " · Retiro $0" : ""}`
       : (o.store_id === "capo" || o.store_id === "gomezpardo" ? "Solo compra en sucursal" : "Envío gratis / Retiro $0");
@@ -195,7 +252,7 @@ function renderDealCard(p) {
         <span class="store-compare-left">
           <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
           <span>
-            <strong>${escapeHtml(o.store_name)}${tag}</strong>
+            <strong>${escapeHtml(o.store_name)}${favStar}${tag}</strong>${geoHtml}
             <span class="store-ship-sub">${shipInfo}</span>
           </span>
         </span>
@@ -431,6 +488,11 @@ function getFilteredProducts() {
       const ca = state.clicks[a.id] || 0;
       const cb = state.clicks[b.id] || 0;
       if (cb !== ca) return cb - ca;
+      if (state.favStores.length) {
+        const fa = a.offers.some((o) => state.favStores.includes(o.store_id)) ? 1 : 0;
+        const fb = b.offers.some((o) => state.favStores.includes(o.store_id)) ? 1 : 0;
+        if (fb !== fa) return fb - fa;
+      }
       return (b.store_count - a.store_count) || (b.spread_ars - a.spread_ars) || (b.discount_pct - a.discount_pct);
     }
     if (state.sortBy === "spread") return (b.store_count - a.store_count) || (b.spread_ars - a.spread_ars) || (b.discount_pct - a.discount_pct);
@@ -616,6 +678,9 @@ function renderShippingSection() {
 
   grid.innerHTML = list.map((item) => {
     const meta = STORE_META[item.id];
+    const isFav = state.favStores.includes(item.id);
+    const geo = getStoreDistanceInfo(item.id);
+    const geoTxt = geo.label ? `<span class="geo-badge ${geo.walk ? "is-walk" : ""}">${escapeHtml(geo.label)}</span>` : "";
     const costTxt = meta.ship > 0
       ? `Envío est.: <strong>${formatARS(meta.ship)}</strong>${meta.freeMin > 0 ? ` · Gratis desde <strong>${formatARS(meta.freeMin)}</strong>` : ""}`
       : (item.id === "capo" ? "Sin envío a domicilio (solo salón)" : "Envío gratis / Retiro sin cargo");
@@ -624,7 +689,10 @@ function renderShippingSection() {
       <div class="shipping-card">
         <div class="shipping-card-head">
           <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
-          <span>${escapeHtml(item.name)}</span>
+          <span>${escapeHtml(item.name)}${geoTxt}</span>
+          <button class="fav-store-btn ${isFav ? "is-fav" : ""}" data-fav-store="${item.id}" type="button">
+            ${isFav ? "★ Mi preferida" : "☆ Compro acá"}
+          </button>
         </div>
         <p class="shipping-line">Envío a domicilio: <strong>${escapeHtml(item.delivery)}</strong></p>
         <p class="shipping-line">${costTxt}</p>
@@ -813,6 +881,41 @@ function bindEvents() {
     renderProducts();
   });
 
+  document.getElementById("geoBtn").addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      showToast("Tu navegador no soporta GPS; elegí una zona.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        state.userGeo = { label: "Tu ubicación", lat: pos.coords.latitude, lon: pos.coords.longitude };
+        localStorage.setItem(GEO_KEY, JSON.stringify(state.userGeo));
+        renderProducts();
+        renderShippingSection();
+        showToast("Ubicación detectada: mostrando distancias a pie y envío");
+      },
+      () => {
+        state.userGeo = ZONES_SMT.centro;
+        document.getElementById("zoneSelect").value = "centro";
+        localStorage.setItem(GEO_KEY, JSON.stringify(state.userGeo));
+        renderProducts();
+        renderShippingSection();
+        showToast("Mostrando distancias desde Centro SMT (podés cambiar de zona)");
+      },
+      { timeout: 6000 }
+    );
+  });
+
+  document.getElementById("zoneSelect").addEventListener("change", (e) => {
+    const z = ZONES_SMT[e.target.value];
+    state.userGeo = z || null;
+    if (z) localStorage.setItem(GEO_KEY, JSON.stringify(z));
+    else localStorage.removeItem(GEO_KEY);
+    renderProducts();
+    renderShippingSection();
+    if (z) showToast(`Zona activa: ${z.label}`);
+  });
+
   document.getElementById("openCartBtn").addEventListener("click", () => openCart(true));
   document.getElementById("closeCartBtn").addEventListener("click", () => openCart(false));
   document.getElementById("drawerBackdrop").addEventListener("click", () => openCart(false));
@@ -940,6 +1043,19 @@ function bindEvents() {
     if (e.target.id === "cartPickupToggle") {
       state.cartPickupOnly = e.target.checked;
       renderCartDrawer();
+      return;
+    }
+
+    const favBtn = e.target.closest("[data-fav-store]");
+    if (favBtn) {
+      const sid = favBtn.dataset.favStore;
+      state.favStores = state.favStores.includes(sid)
+        ? state.favStores.filter((x) => x !== sid)
+        : [...state.favStores, sid];
+      localStorage.setItem(FAV_STORES_KEY, JSON.stringify(state.favStores));
+      renderShippingSection();
+      renderProducts();
+      showToast(state.favStores.includes(sid) ? "Tienda guardada en tus preferidas (alternativas visibles)" : "Tienda quitada de preferidas");
       return;
     }
 
