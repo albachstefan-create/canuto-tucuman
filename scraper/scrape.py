@@ -168,10 +168,11 @@ CATEGORY_QUERIES = {
     "supermercados": [
         "yerba playadito", "aceite girasol", "leche entera", "arroz", "cafe",
         "azucar", "harina", "don vicente", "magistral", "jabon ala", "pepsi", "corona",
-        "panales", "cuaderno", "mochila",
+        "cuaderno", "mochila",
     ],
+    "panales": ["panales", "pampers", "huggies", "babysec", "toallitas humedas"],
     "construccion": ["cemento", "pintura latex", "taladro", "amoladora", "ceramico"],
-    "farmacias": ["protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo", "panales"],
+    "farmacias": ["protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo"],
 }
 
 SMT_PICKUP_STORES = {
@@ -674,12 +675,16 @@ def update_price_history(catalog: list):
 
 def main():
     tasks = []
+    panales_stores = ("carrefour", "vea", "jumbo", "masonline", "portal_express", "farmaciasdelpueblo", "farmacity")
     for store_id, store in STORES.items():
         if store["type"] not in ("vtex", "woo"):
             continue
         cat = store["category"]
         for q in CATEGORY_QUERIES[cat]:
             tasks.append((store_id, store, q, cat))
+        if store_id in panales_stores:
+            for q in CATEGORY_QUERIES["panales"]:
+                tasks.append((store_id, store, q, "panales"))
 
     all_offers = load_flyer_offers() + scrape_epic_freebies()
     with ThreadPoolExecutor(max_workers=10) as pool:
@@ -715,6 +720,7 @@ def main():
         "categories": {
             "electro": "Electro & Climatización",
             "supermercados": "Supermercados & Mayoristas",
+            "panales": "Pañales y Bebés",
             "construccion": "Corralones & Construcción",
             "farmacias": "Farmacias & Perfumería",
             "ocio": "Ocio & Juegos Gratis",

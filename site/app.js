@@ -1,4 +1,5 @@
 const CART_KEY = "tucuprecios_cart_v1";
+const CLICKS_KEY = "canuto_clicks_v1";
 
 const STORE_META = {
   carrefour: { abbr: "CF", bg: "#1d4ed8", ship: 4500, freeMin: 60000, pickupFree: true },
@@ -26,7 +27,7 @@ const STORIES = [
   { id: "supermercados", label: "Supermercados", svg: `<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>` },
   { id: "electro", label: "Electro", svg: `<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/>` },
   { id: "farmacias", label: "Farmacias", svg: `<path d="M12 5v14"/><path d="M5 12h14"/>` },
-  { id: "panales", label: "Pañales", search: "pañal", svg: `<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>` },
+  { id: "panales", label: "Pañales", svg: `<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>` },
   { id: "utiles", label: "Útiles", search: "cuaderno", svg: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
   { id: "construccion", label: "Corralones", svg: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>` },
   { id: "nafta", label: "Nafta", scroll: "#utilidad", svg: `<path d="M3 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M13 10h4l2 2v7a2 2 0 0 1-2 2h-1"/><path d="M6 7h4"/>` },
@@ -99,11 +100,18 @@ const state = {
   cartPickupOnly: false,
   selectedDay: JS_DAY_TO_KEY[new Date().getDay()],
   storeFilter: "all",
-  sortBy: "spread",
+  sortBy: "popular",
   pageLimit: 24,
   promo: { id: "none", label: "Sin promo", pct: 0 },
   cart: loadJson(CART_KEY, []),
+  clicks: loadJson(CLICKS_KEY, {}),
 };
+
+function recordClick(productId) {
+  if (!productId) return;
+  state.clicks[productId] = (state.clicks[productId] || 0) + 1;
+  localStorage.setItem(CLICKS_KEY, JSON.stringify(state.clicks));
+}
 
 function loadJson(key, fallback) {
   try {
@@ -183,7 +191,7 @@ function renderDealCard(p) {
       ? `Envío est. ${formatARS(meta.ship)}${meta.freeMin > 0 ? ` (gratis desde ${formatARS(meta.freeMin)})` : ""}${meta.pickupFree ? " · Retiro $0" : ""}`
       : (o.store_id === "capo" || o.store_id === "gomezpardo" ? "Solo compra en sucursal" : "Envío gratis / Retiro $0");
     return `
-      <a class="store-compare-row ${bestCls}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
+      <a class="store-compare-row ${bestCls}" data-track-click="${escapeHtml(p.id)}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
         <span class="store-compare-left">
           <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
           <span>
@@ -208,7 +216,8 @@ function renderDealCard(p) {
     : p.price_trend === "above_min"
     ? `<span class="deal-unit">Subió vs. mín. ${formatARS(p.min_14d)}</span>`
     : "";
-  const trackMeta = p.history_days ? `Hoy · ${p.history_days}d` : "Hoy";
+  const clicksCount = state.clicks[p.id] || 0;
+  const trackMeta = [p.history_days ? `Hoy · ${p.history_days}d` : "Hoy", clicksCount > 0 ? `${clicksCount} clic${clicksCount > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
 
   const alt = (p.alternatives && p.alternatives[0]) || null;
   const altBox = alt
@@ -239,7 +248,7 @@ function renderDealCard(p) {
         ${compareBlock}
         ${altBox}
         <div class="deal-actions">
-          <a class="btn-offer" href="${escapeHtml(bestOffer.url)}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+          <a class="btn-offer" data-track-click="${escapeHtml(p.id)}" href="${escapeHtml(bestOffer.url)}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
           <button class="btn-cart-mini ${inCart ? "in-cart" : ""}" data-cart-toggle="${escapeHtml(p.id)}" type="button">
             ${inCart ? "En changuito" : "+ Changuito"}
           </button>
@@ -418,6 +427,12 @@ function getFilteredProducts() {
   });
 
   return [...list].sort((a, b) => {
+    if (state.sortBy === "popular") {
+      const ca = state.clicks[a.id] || 0;
+      const cb = state.clicks[b.id] || 0;
+      if (cb !== ca) return cb - ca;
+      return (b.store_count - a.store_count) || (b.spread_ars - a.spread_ars) || (b.discount_pct - a.discount_pct);
+    }
     if (state.sortBy === "spread") return (b.store_count - a.store_count) || (b.spread_ars - a.spread_ars) || (b.discount_pct - a.discount_pct);
     if (state.sortBy === "unit_asc") return (a.unit_price || 99999999) - (b.unit_price || 99999999);
     if (state.sortBy === "discount") return b.discount_pct - a.discount_pct;
@@ -892,10 +907,18 @@ function bindEvents() {
     const cartToggle = e.target.closest("[data-cart-toggle]");
     if (cartToggle) {
       const id = cartToggle.dataset.cartToggle;
+      if (!state.cart.includes(id)) recordClick(id);
       state.cart = state.cart.includes(id) ? state.cart.filter((x) => x !== id) : [...state.cart, id];
       saveCart();
       renderProducts();
       renderSamsungSection();
+      return;
+    }
+
+    const trackLink = e.target.closest("[data-track-click]");
+    if (trackLink) {
+      recordClick(trackLink.dataset.trackClick);
+      renderProducts();
       return;
     }
 
