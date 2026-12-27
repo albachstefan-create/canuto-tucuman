@@ -27,6 +27,7 @@ DATA_OUT = ROOT / "data" / "catalog.json"
 SITE_DATA_OUT = ROOT / "site" / "data" / "catalog.json"
 FOLLETOS_IN = ROOT / "data" / "folletos.json"
 COMUNIDAD_IN = ROOT / "data" / "comunidad.json"
+HISTORY_FILE = ROOT / "data" / "history.json"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
@@ -621,6 +622,55 @@ def scrape_tucuman_fuel() -> dict:
     return {"as_of": max_dt.strftime("%d/%m/%Y"), "fuels": summary}
 
 
+def update_price_history(catalog: list):
+    """Persist daily best prices to data/history.json (last 30 days) and attach 14-day stats."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    cutoff_14 = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%d")
+    cutoff_30 = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+
+    history = {}
+    if HISTORY_FILE.exists():
+        try:
+            history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            history = {}
+
+    for p in catalog:
+        pid = p["id"]
+        price = p["best_price"]
+        if price <= 0:
+            p["history_days"] = 0
+            p["min_14d"] = None
+            p["price_trend"] = ""
+            continue
+
+        entries = [e for e in history.get(pid, []) if e.get("d", "") >= cutoff_30]
+        if entries and entries[-1].get("d") == today:
+            entries[-1]["p"] = price
+        else:
+            entries.append({"d": today, "p": price})
+        history[pid] = entries[-30:]
+
+        recent = [e["p"] for e in entries if e.get("d", "") >= cutoff_14]
+        min_14 = min(recent) if recent else price
+        prev = entries[-2]["p"] if len(entries) >= 2 else None
+        days = len(entries)
+
+        trend = ""
+        if days >= 2 and prev is not None:
+            if price < prev and price <= min_14:
+                trend = "min_14d"
+            elif price > min_14 * 1.10:
+                trend = "above_min"
+
+        p["history_days"] = days
+        p["min_14d"] = min_14
+        p["price_trend"] = trend
+
+    HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     tasks = []
     for store_id, store in STORES.items():
@@ -653,6 +703,7 @@ def main():
             community_sources = []
 
     products = group_products(all_offers)
+    update_price_history(products)
     fuel_tucuman = scrape_tucuman_fuel()
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),

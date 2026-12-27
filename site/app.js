@@ -156,6 +156,13 @@ function renderDealCard(p) {
     ? `<p class="deal-pickup is-smt">Puesto en Tucumán · Retiro en SMT</p>`
     : `<p class="deal-pickup">Envío a Tucumán / Digital</p>`;
 
+  const trendBadge = p.price_trend === "min_14d"
+    ? `<span class="deal-save">Mínimo 14 días</span>`
+    : p.price_trend === "above_min"
+    ? `<span class="deal-unit">Subió vs. mín. ${formatARS(p.min_14d)}</span>`
+    : "";
+  const trackMeta = p.history_days ? `Hoy · ${p.history_days}d` : "Hoy";
+
   const alt = (p.alternatives && p.alternatives[0]) || null;
   const altBox = alt
     ? `<div class="deal-alt-box">
@@ -171,7 +178,7 @@ function renderDealCard(p) {
       <div class="deal-body">
         <div class="deal-meta">
           <span class="deal-store">${escapeHtml(bestOffer.store_name)}</span>
-          <span>Hoy</span>
+          <span>${trackMeta}</span>
         </div>
         <h3 class="deal-title">${escapeHtml(p.name)}</h3>
         <div class="deal-pricing">
@@ -179,6 +186,7 @@ function renderDealCard(p) {
           ${unitLine}
           ${hasOld ? `<span class="deal-old">${formatARS(p.list_max)}</span>` : ""}
           ${p.discount_pct > 0 && !isFree ? `<span class="deal-save">-${p.discount_pct}%</span>` : ""}
+          ${trendBadge}
         </div>
         ${pickupLine}
         ${compareLine}
