@@ -175,15 +175,21 @@ function renderDealCard(p) {
     ? `<p class="deal-compare-note">Mejor contra todos (${p.store_count} tiendas) · Ahorrás ${formatARS(p.spread_ars)}</p>`
     : "";
   const rows = p.offers.slice(0, 4).map((o, idx) => {
-    const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155" };
+    const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155", ship: 0, freeMin: 0, pickupFree: true };
     const isBest = p.store_count > 1 && idx === 0;
     const bestCls = isBest ? "is-best" : "";
     const tag = isBest ? " · Mejor" : (o.store_id === "capo" ? " · Folleto" : "");
+    const shipInfo = meta.ship > 0
+      ? `Envío est. ${formatARS(meta.ship)}${meta.freeMin > 0 ? ` (gratis desde ${formatARS(meta.freeMin)})` : ""}${meta.pickupFree ? " · Retiro $0" : ""}`
+      : (o.store_id === "capo" || o.store_id === "gomezpardo" ? "Solo compra en sucursal" : "Envío gratis / Retiro $0");
     return `
       <a class="store-compare-row ${bestCls}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
         <span class="store-compare-left">
           <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
-          <span>${escapeHtml(o.store_name)}${tag}</span>
+          <span>
+            <strong>${escapeHtml(o.store_name)}${tag}</strong>
+            <span class="store-ship-sub">${shipInfo}</span>
+          </span>
         </span>
         <span class="store-compare-price">${formatARS(applyPromo(o.price))}</span>
       </a>
@@ -580,6 +586,39 @@ function renderCommunitySources() {
   `).join("");
 }
 
+function renderShippingSection() {
+  const grid = document.getElementById("shippingGrid");
+  const list = [
+    { id: "portal_express", name: "Portal Distribuidora Express", delivery: "Sí, envío en SMT, YB y BRS" },
+    { id: "masonline", name: "ChangoMás (MásOnline)", delivery: "Sí, envío programado en SMT" },
+    { id: "carrefour", name: "Carrefour Tucumán", delivery: "Sí, envío a domicilio en SMT/YB" },
+    { id: "vea", name: "Vea Tucumán", delivery: "Sí, envío a domicilio en SMT/YB" },
+    { id: "jumbo", name: "Jumbo (Portal Tucumán)", delivery: "Sí, envío desde Yerba Buena" },
+    { id: "capo", name: "Autoservicio Capo", delivery: "No (solo compra presencial en sucursal)" },
+    { id: "farmaciasdelpueblo", name: "Farmacias del Pueblo", delivery: "Sí, envío en San Miguel de Tucumán" },
+    { id: "mercadolibre_tucuman", name: "Mercado Libre (Retiro Tucumán)", delivery: "Acordar retiro gratis o motomensajería" },
+  ];
+
+  grid.innerHTML = list.map((item) => {
+    const meta = STORE_META[item.id];
+    const costTxt = meta.ship > 0
+      ? `Envío est.: <strong>${formatARS(meta.ship)}</strong>${meta.freeMin > 0 ? ` · Gratis desde <strong>${formatARS(meta.freeMin)}</strong>` : ""}`
+      : (item.id === "capo" ? "Sin envío a domicilio (solo salón)" : "Envío gratis / Retiro sin cargo");
+    const pickupTxt = meta.pickupFree ? "Retiro en sucursal: <strong>$0</strong>" : "Solo envío";
+    return `
+      <div class="shipping-card">
+        <div class="shipping-card-head">
+          <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
+          <span>${escapeHtml(item.name)}</span>
+        </div>
+        <p class="shipping-line">Envío a domicilio: <strong>${escapeHtml(item.delivery)}</strong></p>
+        <p class="shipping-line">${costTxt}</p>
+        <p class="shipping-line">${pickupTxt}</p>
+      </div>
+    `;
+  }).join("");
+}
+
 function renderFlyers() {
   document.getElementById("flyerPosters").innerHTML = `
     <div class="flyer-store-card" data-flyer-store="portal_express">
@@ -901,6 +940,7 @@ async function init() {
   renderCoupons();
   renderUtilities();
   renderFlyers();
+  renderShippingSection();
   try {
     const resp = await fetch(`data/catalog.json?v=${Date.now()}`);
     state.catalog = await resp.json();

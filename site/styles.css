@@ -663,6 +663,44 @@ select {
   color: var(--text-muted);
 }
 
+.store-ship-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.shipping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.shipping-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shipping-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.shipping-line {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
 .deal-alt-box {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
