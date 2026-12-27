@@ -2,6 +2,7 @@ const CART_KEY = "tucuprecios_cart_v1";
 const CLICKS_KEY = "canuto_clicks_v1";
 const FAV_STORES_KEY = "canuto_fav_stores_v1";
 const GEO_KEY = "canuto_geo_v1";
+const THEME_KEY = "canuto_theme_v1";
 
 const ZONES_SMT = {
   centro: { label: "Centro SMT", lat: -26.8304, lon: -65.2038 },
@@ -881,6 +882,13 @@ function bindEvents() {
     renderProducts();
   });
 
+  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem(THEME_KEY, next);
+    document.getElementById("themeToggleBtn").textContent = next === "dark" ? "☀️" : "🌙";
+  });
+
   document.getElementById("geoBtn").addEventListener("click", () => {
     if (!navigator.geolocation) {
       showToast("Tu navegador no soporta GPS; elegí una zona.");
@@ -1069,6 +1077,9 @@ function bindEvents() {
 }
 
 async function init() {
+  const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeToggleBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }

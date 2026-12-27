@@ -23,6 +23,26 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+[data-theme="dark"] {
+  --bg: #090e1a;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --border: rgba(248, 250, 252, 0.1);
+  --border-strong: rgba(248, 250, 252, 0.2);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.35);
+}
+
+[data-theme="dark"] .topbar {
+  background: rgba(17, 24, 39, 0.94);
+}
+
 * {
   box-sizing: border-box;
 }
