@@ -1,0 +1,23 @@
+{
+  "notes": "Ofertas y cupones curados de comunidades (r/DescuentosArgentina, X @Tipsday, Telegram, Facebook Tucumán).",
+  "sources": [
+    { "name": "r/DescuentosArgentina", "platform": "Reddit", "url": "https://www.reddit.com/r/DescuentosArgentina/", "focus": "Cupones nacionales, vuelos, billeteras y errores de precio" },
+    { "name": "@Tipsday", "platform": "X / Twitter", "url": "https://x.com/Tipsday", "focus": "Alertas rápidas de promos bancarias, ropa y viajes" },
+    { "name": "@dpa_descuentos", "platform": "X / Twitter", "url": "https://x.com/dpa_descuentos", "focus": "Descuentos en supermercados, tecnología y cuotas" },
+    { "name": "Autoservicio Capo", "platform": "Web / IG", "url": "https://autoserviciocapo.com.ar/ofertas/", "focus": "Folletos semanales en San Miguel de Tucumán" },
+    { "name": "Gómez Pardo", "platform": "Web / FB", "url": "https://www.gomezpardo.com.ar/", "focus": "Ofertas minoristas y mayoristas en Tucumán" }
+  ],
+  "deals": [
+    {
+      "store_id": "mercadolibre",
+      "store_name": "Mercado Libre",
+      "category": "electro",
+      "name": "Cuotas sin interés + Envío Full a Tucumán (Ofertas del día)",
+      "brand": "Mercado Libre",
+      "price": 0,
+      "discount_pct": 30,
+      "url": "https://www.mercadolibre.com.ar/ofertas",
+      "source": "r/DescuentosArgentina / Web"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canuto — Ofertas, cupones y precios en Tucumán</title>
+  <link rel="icon" type="image/jpeg" href="logo-canuto.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="logo-canuto.jpg" alt="Canuto logo" width="38" height="38" />
+          <div>
+            <h1 class="brand-name">Canuto</h1>
+            <p class="brand-sub">Tucumán</p>
+          </div>
+        </a>
+        <nav class="main-nav" aria-label="Secciones principales">
+          <a href="#ofertas">Ofertas</a>
+          <a href="#calendario">Hoy toca</a>
+          <a href="#canasta-mercofrut">Canasta y Mercofrut</a>
+          <a href="#cupones">Cupones</a>
+          <a href="#folletos">Folletos</a>
+        </nav>
+      </div>
+
+      <div class="header-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar oferta, cupón o tienda en Tucumán"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button class="cart-btn" id="openCartBtn" type="button" aria-label="Abrir Mi changuito">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span>Changuito</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slim WhatsApp Channel Bar -->
+  <div class="wa-bar">
+    <div class="container wa-bar-inner">
+      <span>Canal de WhatsApp Tucumán · Recibí las mejores ofertas y cupones del día</span>
+      <a class="wa-bar-link" href="https://wa.me/?text=Hola%20Canuto%2C%20quiero%20recibir%20las%20ofertas%20de%20Tucum%C3%A1n" target="_blank" rel="noopener noreferrer">Sumarme →</a>
+    </div>
+  </div>
+
+  <main class="container" id="top">
+    <!-- Descuentos Rata-style Circular Category Stories -->
+    <section class="stories-section" aria-label="Sectores">
+      <div class="stories-row" id="storiesRow"></div>
+    </section>
+
+    <!-- Section 1: Hoy en Canuto (Clean 3-col Deal & Comparison Grid) -->
+    <section class="section-block" id="ofertas">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Lo más reciente</p>
+          <h2>Hoy en Canuto</h2>
+        </div>
+        <div class="section-controls">
+          <label class="toggle-chip">
+            <input type="checkbox" id="onlyCompared" />
+            <span>Comparados (2+)</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="onlySmtPickup" />
+            <span>Retiro en SMT</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="onlyCanasta" />
+            <span>Canasta básica</span>
+          </label>
+          <select id="sortSelect" aria-label="Ordenar">
+            <option value="spread">Mayor ahorro</option>
+            <option value="unit_asc">Menor precio / kg o L</option>
+            <option value="discount">Mayor descuento</option>
+            <option value="price_asc">Menor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-meta" id="resultsCount">Cargando ofertas...</p>
+      <div class="deal-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Section 1.5: Calendario de Descuentos en Tucumán -->
+    <section class="section-block" id="calendario">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Calendario semanal</p>
+          <h2>Hoy toca en Tucumán</h2>
+        </div>
+        <div class="day-tabs" id="dayTabs" role="tablist"></div>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- Section 1.6: Canasta Básica y Mercofrut SMT -->
+    <section class="section-block" id="canasta-mercofrut">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Precios de referencia semanal</p>
+          <h2>Canasta Básica y Mercofrut SMT</h2>
+        </div>
+      </div>
+      <div class="canasta-strip" id="canastaGrid"></div>
+    </section>
+
+    <!-- Section 2: Samsung Argentina & Mercado Libre -->
+    <section class="section-block" id="samsung-ml">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Tiendas destacadas</p>
+          <h2>Samsung Argentina y Mercado Libre</h2>
+        </div>
+        <a class="section-link" href="https://www.mercadolibre.com.ar/social/cu20261227160427618" target="_blank" rel="noopener noreferrer">Ver Perfil Canuto en Mercado Libre →</a>
+      </div>
+      <div class="deal-grid" id="samsungGrid"></div>
+    </section>
+
+    <!-- Section 3: #CuponesCanuto (Cupones y Promos Bancarias) -->
+    <section class="section-block" id="cupones">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Ahorrá aún más</p>
+          <h2>#CuponesCanuto y promos bancarias</h2>
+        </div>
+      </div>
+      <div class="coupon-grid" id="couponsGrid"></div>
+    </section>
+
+    <!-- Section 4: Utilidad diaria (Nafta, Comida, Viajes, Cumpleaños, Ocio / Epic Games) -->
+    <section class="section-block" id="utilidad">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Otros sectores</p>
+          <h2>Nafta, Comida, Viajes, Cumpleaños y Ocio</h2>
+        </div>
+      </div>
+      <div class="utility-grid" id="utilityGrid"></div>
+    </section>
+
+    <!-- Section 5: Folletos Locales de Tucumán (KaufDA) -->
+    <section class="section-block" id="folletos">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Comercios tucumanos</p>
+          <h2>Folletos semanales en San Miguel de Tucumán</h2>
+        </div>
+      </div>
+      <div class="flyer-posters" id="flyerPosters"></div>
+    </section>
+
+    <!-- Section 6: Fuentes y Comunidades de Ofertas -->
+    <section class="section-block" id="comunidades">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Radar de ofertas (Punto 3)</p>
+          <h2>Comunidades y fuentes monitoreadas</h2>
+        </div>
+      </div>
+      <div class="utility-grid" id="communityGrid"></div>
+    </section>
+  </main>
+
+  <!-- Mi Changuito Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Mi changuito" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Mi changuito</h3>
+        <p>Total optimizado según el mejor precio por producto</p>
+      </div>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Cerrar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer" id="cartFooter"></div>
+  </aside>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Floating + Pasar un dato button & modal -->
+  <button class="fab-tip" id="openTipBtn" type="button">+ Pasar un dato</button>
+
+  <div class="modal-backdrop" id="tipBackdrop" hidden></div>
+  <div class="tip-modal" id="tipModal" role="dialog" aria-labelledby="tipModalTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3 id="tipModalTitle">Pasar un dato de Tucumán</h3>
+        <p>¿Viste algo barato en un súper, corralón o estación? Compartilo por WhatsApp.</p>
+      </div>
+      <button class="close-btn" id="closeTipBtn" type="button" aria-label="Cerrar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <form class="tip-form" id="tipForm">
+      <label>
+        <span>Producto o promo</span>
+        <input type="text" id="tipProduct" placeholder="Ej. Yerba Playadito 1 kg" required />
+      </label>
+      <label>
+        <span>Precio</span>
+        <input type="text" id="tipPrice" placeholder="Ej. $3.500" required />
+      </label>
+      <label>
+        <span>Comercio y zona</span>
+        <input type="text" id="tipStore" placeholder="Ej. Gómez Pardo Yerba Buena" required />
+      </label>
+      <button class="cart-btn" type="submit" style="width:100%;justify-content:center;">Enviar dato por WhatsApp</button>
+    </form>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="footer-brand">Canuto</strong>
+        <p>La red de ofertas, cupones y comparación de precios de Tucumán.</p>
+        <p class="footer-legal">Canuto podría recibir una comisión por compras originadas desde enlaces a tiendas asociadas, sin costo extra para vos.</p>
+      </div>
+      <div>
+        <strong class="footer-heading">Sectores</strong>
+        <ul class="footer-links">
+          <li><button type="button" data-story="supermercados">Supermercados</button></li>
+          <li><button type="button" data-story="electro">Electro y Samsung</button></li>
+          <li><button type="button" data-story="construccion">Corralones</button></li>
+          <li><button type="button" data-story="farmacias">Farmacias</button></li>
+          <li><button type="button" data-story="ocio">Ocio y juegos gratis</button></li>
+        </ul>
+      </div>
+      <div>
+        <strong class="footer-heading">Comercios y PYMEs</strong>
+        <p>¿Tenés un comercio en San Miguel de Tucumán? Publicá tus ofertas semanales o pedí un reporte de competencia.</p>
+        <a class="footer-cta" href="https://wa.me/?text=Hola%20Canuto%2C%20tengo%20un%20comercio%20en%20Tucum%C3%A1n%20y%20quiero%20sumar%20mis%20ofertas" target="_blank" rel="noopener noreferrer">Sumar mi comercio →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

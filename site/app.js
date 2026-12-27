@@ -1,0 +1,571 @@
+const CART_KEY = "tucuprecios_cart_v1";
+
+const STORIES = [
+  { id: "all", label: "Todas", svg: `<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>` },
+  { id: "supermercados", label: "Supermercados", svg: `<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>` },
+  { id: "electro", label: "Electro", svg: `<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/>` },
+  { id: "farmacias", label: "Farmacias", svg: `<path d="M12 5v14"/><path d="M5 12h14"/>` },
+  { id: "construccion", label: "Corralones", svg: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>` },
+  { id: "nafta", label: "Nafta", scroll: "#utilidad", svg: `<path d="M3 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M13 10h4l2 2v7a2 2 0 0 1-2 2h-1"/><path d="M6 7h4"/>` },
+  { id: "comida", label: "Comida", scroll: "#utilidad", svg: `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>` },
+  { id: "viajes", label: "Viajes", scroll: "#utilidad", svg: `<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>` },
+  { id: "cumpleanos", label: "Cumpleaños", scroll: "#utilidad", svg: `<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M12 7v4"/>` },
+  { id: "cupones", label: "Cupones", scroll: "#cupones", svg: `<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>` },
+  { id: "ocio", label: "Ocio", svg: `<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><rect width="20" height="12" x="2" y="6" rx="2"/>` },
+];
+
+const COUPONS = [
+  { id: "macro", pct: 25, store: "Banco Macro", headline: "-25% en Súper", desc: "Ahorro pagando con tarjetas Macro / MODO en cadenas adheridas de Tucumán.", action: "Simular -25%" },
+  { id: "modo", pct: 20, store: "MODO", headline: "-20% reintegro", desc: "Pagando con QR desde tu app bancaria en supermercados y farmacias de SMT.", action: "Simular -20%" },
+  { id: "samsung", pct: 0, store: "Samsung Argentina", headline: "Cuotas + Plan Canje", desc: "Hasta 12 cuotas sin interés y entrega de equipo usado en shop.samsung.com/ar.", url: "https://shop.samsung.com/ar" },
+  { id: "ml", pct: 0, store: "Mercado Libre", headline: "Perfil Canuto ML", desc: "Ofertas recomendadas, envío Full y cuotas sin interés en Mercado Libre AR.", url: "https://www.mercadolibre.com.ar/social/cu20261227160427618" },
+  { id: "sol", pct: 15, store: "Tarjeta Sol", headline: "-15% local Tucumán", desc: "Descuentos y financiación en comercios y casas de electro de San Miguel de Tucumán.", action: "Simular -15%" },
+  { id: "sucredito", pct: 15, store: "Sucredito", headline: "-15% en comercios", desc: "Beneficios semanales en supermercados, farmacias y corralones tucumanos.", action: "Simular -15%" },
+  { id: "naranjax", pct: 10, store: "Naranja X", headline: "-10% + Plan Z", desc: "Reintegros y 3 cuotas cero interés en tiendas adheridas.", action: "Simular -10%" },
+];
+
+const UTILITIES = [
+  { tag: "Nafta y GNC", title: "Descuentos en combustible en Tucumán", desc: "YPF Serviclub (lunes/viernes con app), Shell Box, Axion ON y reintegros con MODO / Banco Macro.", url: "https://www.ypf.com/serviclub" },
+  { tag: "Comida en SMT", title: "PedidosYa y Rappi Tucumán", desc: "Promos de almuerzo, envíos gratis con suscripción y reintegros con billeteras virtuales.", url: "https://www.pedidosya.com.ar" },
+  { tag: "Viajes desde TUC", title: "Vuelos baratos desde Tucumán", desc: "Compará promos y cuotas de Flybondi, JetSMART y Aerolíneas Argentinas saliendo desde Benjamín Matienzo.", url: "https://www.turismocity.com.ar/vuelos-desde-TUC" },
+  { tag: "Cumpleaños", title: "Beneficios gratis en tu cumpleaños", desc: "2x1 en entradas de cine, café o postre gratis en cadenas adheridas presentando tu DNI en tu semana.", url: "#cupones" },
+  { tag: "Ocio y Gaming", title: "Juegos gratis de la semana (Epic Games)", desc: "Reclamá los títulos gratuitos semanales para PC en Argentina antes de que venzan.", url: "https://store.epicgames.com/es-ES/free-games" },
+];
+
+const CALENDAR_DAYS = [
+  { key: "lun", label: "Lun", promos: [
+    { badge: "Nafta · -15%", title: "YPF Serviclub / App YPF", desc: "Hasta -15% pagando con Infinia desde la app YPF en estaciones de SMT." },
+    { badge: "Supermercados · -25%", title: "Banco Macro / MODO", desc: "-25% con tarjetas Macro vía MODO en cadenas adheridas (tope semanal)." },
+    { badge: "Local · Hasta -30%", title: "Autoservicio Capo", desc: "Ofertas semanales de folleto en almacén, carnes y lácteos." },
+  ]},
+  { key: "mar", label: "Mar", promos: [
+    { badge: "Supermercados · -20%", title: "Vea / Jumbo / Carrefour", desc: "-20% pagando con MODO y bancos adheridos en sucursales de Tucumán." },
+    { badge: "Local · -15%", title: "Tarjeta Sol Tucumán", desc: "-15% de descuento y cuotas sin interés en comercios locales de SMT." },
+  ]},
+  { key: "mie", label: "Mié", promos: [
+    { badge: "Supermercados · -20%", title: "MODO + Bancos", desc: "-20% a -25% pagando con QR MODO en supermercados de Tucumán." },
+    { badge: "Farmacias · -25%", title: "Farmacias del Pueblo", desc: "Hasta -25% y 3 a 6 cuotas s/int. en dermocosmética y perfumería." },
+  ]},
+  { key: "jue", label: "Jue", promos: [
+    { badge: "Supermercados · -20%", title: "ChangoMás / Carrefour", desc: "-20% con billeteras virtuales y tarjetas bancarias seleccionadas." },
+    { badge: "Electro · 6 a 12 cuotas", title: "Maxihogar / Castillo", desc: "Hasta 12 cuotas sin interés y -10% contado/transferencia en climatización." },
+  ]},
+  { key: "vie", label: "Vie", promos: [
+    { badge: "Nafta · -15% / -20%", title: "YPF / Shell / Axion", desc: "Hasta -20% en combustibles con apps oficiales y reintegros bancarios." },
+    { badge: "Comida · -30%", title: "PedidosYa / Rappi SMT", desc: "Hasta -30% en locales gastronómicos de Tucumán con tarjetas seleccionadas." },
+  ]},
+  { key: "sab", label: "Sáb", promos: [
+    { badge: "Mayorista · -15%", title: "Portal / Gómez Pardo", desc: "Descuentos por bulto cerrado y promos de fin de semana en SMT." },
+    { badge: "Corralones · -10% / 6 cuotas", title: "Easy / Giacosa & Cía", desc: "-10% web o hasta 6 cuotas s/int. en herramientas y construcción." },
+  ]},
+  { key: "dom", label: "Dom", promos: [
+    { badge: "Fresco · Precios mayoristas", title: "Mercofrut y Carnicerías", desc: "Compra semanal de frutas, verduras y cortes en Zona Sur SMT." },
+    { badge: "Ocio · 100% Gratis / 2x1", title: "Epic Games / Cine", desc: "Juegos gratis semanales en Epic Games (100% OFF) y 2x1 en cines." },
+  ]},
+];
+
+const JS_DAY_TO_KEY = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
+
+const state = {
+  catalog: null,
+  category: "all",
+  search: "",
+  onlyCompared: false,
+  onlySmtPickup: false,
+  onlyCanasta: false,
+  selectedDay: JS_DAY_TO_KEY[new Date().getDay()],
+  storeFilter: "all",
+  sortBy: "spread",
+  pageLimit: 24,
+  promo: { id: "none", label: "Sin promo", pct: 0 },
+  cart: loadJson(CART_KEY, []),
+};
+
+function loadJson(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
+  document.getElementById("cartCount").textContent = state.cart.length;
+}
+
+function applyPromo(price) {
+  if (!state.promo.pct || price === 0) return price;
+  return Math.round(price * (1 - state.promo.pct / 100));
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.hidden = true; }, 3000);
+}
+
+function formatARS(value) {
+  if (value === 0) return "Gratis";
+  return new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderStories() {
+  const row = document.getElementById("storiesRow");
+  row.innerHTML = STORIES.map((s) => {
+    const active = state.category === s.id ? "active" : "";
+    return `
+      <button class="story-item ${active}" data-story="${s.id}" ${s.scroll ? `data-scroll="${s.scroll}"` : ""} type="button">
+        <div class="story-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${s.svg}</svg>
+        </div>
+        <span class="story-label">${escapeHtml(s.label)}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderDealCard(p) {
+  const inCart = state.cart.includes(p.id);
+  const bestOffer = p.offers[0];
+  const effectiveBest = applyPromo(p.best_price);
+  const isFree = effectiveBest === 0;
+  const hasOld = p.list_max && p.list_max > p.best_price;
+
+  const compareLine = p.store_count > 1
+    ? `<p class="deal-compare-note">Comparado en ${p.store_count} tiendas · Ahorrás ${formatARS(p.spread_ars)}</p>`
+    : "";
+  const unitLine = p.unit_price && p.unit_label
+    ? `<span class="deal-unit">(${formatARS(applyPromo(p.unit_price))} / ${p.unit_label})</span>`
+    : "";
+  const pickupLine = p.pickup_smt
+    ? `<p class="deal-pickup is-smt">Puesto en Tucumán · Retiro en SMT</p>`
+    : `<p class="deal-pickup">Envío a Tucumán / Digital</p>`;
+
+  const alt = (p.alternatives && p.alternatives[0]) || null;
+  const altBox = alt
+    ? `<div class="deal-alt-box">
+         Alternativa similar: <strong>${escapeHtml(alt.name)}</strong> · ${formatARS(applyPromo(alt.price))} en <a class="deal-alt-link" href="${escapeHtml(alt.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(alt.store_name)}</a>
+       </div>`
+    : "";
+
+  return `
+    <article class="deal-card">
+      <div class="deal-thumb">
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+      </div>
+      <div class="deal-body">
+        <div class="deal-meta">
+          <span class="deal-store">${escapeHtml(bestOffer.store_name)}</span>
+          <span>Hoy</span>
+        </div>
+        <h3 class="deal-title">${escapeHtml(p.name)}</h3>
+        <div class="deal-pricing">
+          <span class="deal-price ${isFree ? "is-free" : ""}">${formatARS(effectiveBest)}</span>
+          ${unitLine}
+          ${hasOld ? `<span class="deal-old">${formatARS(p.list_max)}</span>` : ""}
+          ${p.discount_pct > 0 && !isFree ? `<span class="deal-save">-${p.discount_pct}%</span>` : ""}
+        </div>
+        ${pickupLine}
+        ${compareLine}
+        ${altBox}
+        <div class="deal-actions">
+          <a class="btn-offer" href="${escapeHtml(bestOffer.url)}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+          <button class="btn-cart-mini ${inCart ? "in-cart" : ""}" data-cart-toggle="${escapeHtml(p.id)}" type="button">
+            ${inCart ? "En changuito" : "+ Changuito"}
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function getFilteredProducts() {
+  if (!state.catalog) return [];
+  const q = state.search.trim().toLowerCase();
+
+  let list = state.catalog.products.filter((p) => {
+    if (state.category !== "all" && p.category !== state.category) return false;
+    if (state.onlyCompared && p.store_count < 2) return false;
+    if (state.onlySmtPickup && !p.pickup_smt) return false;
+    if (state.onlyCanasta && !p.is_canasta) return false;
+    if (state.storeFilter !== "all" && !p.offers.some((o) => o.store_id === state.storeFilter)) return false;
+    if (q) {
+      const hay = `${p.name} ${p.brand} ${p.offers.map((o) => o.store_name).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  return [...list].sort((a, b) => {
+    if (state.sortBy === "spread") return (b.store_count - a.store_count) || (b.spread_ars - a.spread_ars) || (b.discount_pct - a.discount_pct);
+    if (state.sortBy === "unit_asc") return (a.unit_price || 99999999) - (b.unit_price || 99999999);
+    if (state.sortBy === "discount") return b.discount_pct - a.discount_pct;
+    if (state.sortBy === "price_asc") return a.best_price - b.best_price;
+    return 0;
+  });
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const countEl = document.getElementById("resultsCount");
+  const items = getFilteredProducts();
+  const comparedCount = items.filter((p) => p.store_count > 1).length;
+
+  countEl.textContent = `${items.length} ofertas en Tucumán (${comparedCount} comparadas en 2+ tiendas)${state.promo.pct ? ` · Simulando ${state.promo.label}` : ""}`;
+
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty-state">No encontramos ofertas con ese filtro.</div>`;
+    return;
+  }
+
+  const visible = items.slice(0, state.pageLimit);
+  const remaining = items.length - visible.length;
+  grid.innerHTML = visible.map(renderDealCard).join("") + (
+    remaining > 0
+      ? `<div class="empty-state" style="padding:18px;">
+           <button class="btn-cart-mini" id="loadMoreBtn" type="button">Mostrar más ofertas (${remaining} restantes)</button>
+         </div>`
+      : ""
+  );
+}
+
+function renderCalendar() {
+  const tabs = document.getElementById("dayTabs");
+  const grid = document.getElementById("calendarGrid");
+  tabs.innerHTML = CALENDAR_DAYS.map((d) =>
+    `<button class="day-tab ${state.selectedDay === d.key ? "active" : ""}" data-day="${d.key}" type="button">${d.label}</button>`
+  ).join("");
+
+  const current = CALENDAR_DAYS.find((d) => d.key === state.selectedDay) || CALENDAR_DAYS[0];
+  grid.innerHTML = current.promos.map((pr) => `
+    <div class="cal-card">
+      <span class="cal-badge">${escapeHtml(pr.badge)}</span>
+      <h3>${escapeHtml(pr.title)}</h3>
+      <p>${escapeHtml(pr.desc)}</p>
+    </div>
+  `).join("");
+}
+
+function renderCanastaSection() {
+  const grid = document.getElementById("canastaGrid");
+  const staples = [
+    { label: "Yerba Mate", kw: "yerba" },
+    { label: "Aceite Girasol", kw: "aceite" },
+    { label: "Leche", kw: "leche" },
+    { label: "Arroz", kw: "arroz" },
+    { label: "Fideos", kw: "fideo" },
+    { label: "Azúcar / Harina", kw: "azucar" },
+  ];
+
+  const cards = staples.map((st) => {
+    const matches = state.catalog.products
+      .filter((p) => p.is_canasta && p.name.toLowerCase().includes(st.kw))
+      .sort((a, b) => (a.unit_price || a.best_price) - (b.unit_price || b.best_price));
+    const top = matches[0];
+    if (!top) return "";
+    const unitTxt = top.unit_price ? `${formatARS(top.unit_price)} / ${top.unit_label}` : formatARS(top.best_price);
+    return `
+      <div class="canasta-card">
+        <span class="cal-badge">Canasta SMT</span>
+        <h3>${escapeHtml(st.label)}</h3>
+        <div class="canasta-price">${unitTxt}</div>
+        <p>${escapeHtml(top.name)} · ${escapeHtml(top.offers[0].store_name)}</p>
+      </div>
+    `;
+  }).join("");
+
+  const mercofrutCard = `
+    <div class="canasta-card">
+      <span class="cal-badge">Mercofrut · Zona Sur SMT</span>
+      <h3>Frutas, Verduras y Carnes</h3>
+      <div class="canasta-price">Referencia mayorista</div>
+      <p>Autopista Circunvalación · Puestos directos de productores y Autoservicio Capo (puedes ver sus ofertas en Folletos).</p>
+    </div>
+  `;
+
+  grid.innerHTML = cards + mercofrutCard;
+}
+
+function renderSamsungSection() {
+  const grid = document.getElementById("samsungGrid");
+  const mlLocal = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "mercadolibre_tucuman"));
+  const samsung = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "samsung_ar")).slice(0, 3);
+  grid.innerHTML = [...mlLocal, ...samsung].slice(0, 6).map(renderDealCard).join("");
+}
+
+function renderCoupons() {
+  const grid = document.getElementById("couponsGrid");
+  grid.innerHTML = COUPONS.map((c) => {
+    const active = state.promo.id === c.id ? "active" : "";
+    const btn = c.url
+      ? `<a class="btn-offer" style="margin-top:8px;height:32px;" href="${c.url}" target="_blank" rel="noopener noreferrer">Ver cupón</a>`
+      : `<button class="coupon-btn" data-coupon-promo="${c.id}" data-coupon-pct="${c.pct}" data-coupon-label="${escapeHtml(c.store)} -${c.pct}%" type="button">${state.promo.id === c.id ? "Promo activa (quitar)" : c.action}</button>`;
+
+    return `
+      <div class="coupon-card ${active}">
+        <div class="coupon-top">
+          <span class="coupon-store">${escapeHtml(c.store)}</span>
+          <span>Vigente</span>
+        </div>
+        <div class="coupon-headline">${escapeHtml(c.headline)}</div>
+        <p class="coupon-desc">${escapeHtml(c.desc)}</p>
+        ${btn}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderUtilities() {
+  const grid = document.getElementById("utilityGrid");
+  grid.innerHTML = UTILITIES.map((u) => `
+    <div class="utility-card">
+      <span class="utility-tag">${escapeHtml(u.tag)}</span>
+      <h3>${escapeHtml(u.title)}</h3>
+      <p>${escapeHtml(u.desc)}</p>
+      <a class="utility-link" href="${escapeHtml(u.url)}" ${u.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>Explorar →</a>
+    </div>
+  `).join("");
+}
+
+function renderCommunitySources() {
+  const grid = document.getElementById("communityGrid");
+  const list = state.catalog.community_sources || [];
+  grid.innerHTML = list.map((s) => `
+    <div class="utility-card">
+      <span class="utility-tag">${escapeHtml(s.platform)}</span>
+      <h3>${escapeHtml(s.name)}</h3>
+      <p>${escapeHtml(s.focus)}</p>
+      <a class="utility-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Abrir fuente →</a>
+    </div>
+  `).join("");
+}
+
+function renderFlyers() {
+  document.getElementById("flyerPosters").innerHTML = `
+    <div class="flyer-store-card" data-flyer-store="capo">
+      <div class="flyer-monogram">CAPO</div>
+      <div><h3>Autoservicio Capo</h3><p>12 ofertas semanales · Week Sale</p></div>
+    </div>
+    <div class="flyer-store-card" data-flyer-store="portal_express">
+      <div class="flyer-monogram">PORTAL</div>
+      <div><h3>Portal Distribuidora</h3><p>47 productos locales · Envíos SMT</p></div>
+    </div>
+    <div class="flyer-store-card" data-flyer-store="gomezpardo">
+      <div class="flyer-monogram">GP</div>
+      <div><h3>Gómez Pardo</h3><p>Próximo folleto semanal · Tucumán</p></div>
+    </div>
+  `;
+}
+
+function renderCartDrawer() {
+  const body = document.getElementById("cartBody");
+  const footer = document.getElementById("cartFooter");
+  const map = new Map(state.catalog.products.map((p) => [p.id, p]));
+  const items = state.cart.map((id) => map.get(id)).filter(Boolean);
+
+  if (!items.length) {
+    body.innerHTML = `<div class="empty-state">Tu changuito está vacío.</div>`;
+    footer.innerHTML = "";
+    return;
+  }
+
+  let total = 0;
+  let worst = 0;
+  body.innerHTML = items.map((p) => {
+    const pBest = applyPromo(p.best_price);
+    total += pBest;
+    worst += applyPromo(p.highest_price);
+    return `
+      <div class="cart-item">
+        <div>
+          <p class="cart-item-title">${escapeHtml(p.name)}</p>
+          <p class="cart-item-sub">${formatARS(pBest)} en ${escapeHtml(p.offers[0].store_name)}</p>
+        </div>
+        <button class="btn-cart-mini" data-cart-remove="${escapeHtml(p.id)}" type="button">Quitar</button>
+      </div>
+    `;
+  }).join("");
+
+  const saved = Math.max(0, worst - total);
+  footer.innerHTML = `
+    <div class="cart-summary-box">
+      <div class="cart-total-row"><span>Total optimizado</span><span>${formatARS(total)}</span></div>
+      <p style="margin:0;color:var(--success);font-weight:600;">${saved > 0 ? `Ahorrás ${formatARS(saved)} comparando tiendas.` : "Mejor precio seleccionado."}</p>
+    </div>
+  `;
+}
+
+function openCart(open) {
+  document.getElementById("drawerBackdrop").hidden = !open;
+  document.getElementById("cartDrawer").hidden = !open;
+  if (open) renderCartDrawer();
+}
+
+function openTipModal(open) {
+  document.getElementById("tipBackdrop").hidden = !open;
+  document.getElementById("tipModal").hidden = !open;
+}
+
+function bindEvents() {
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    state.storeFilter = "all";
+    state.pageLimit = 24;
+    renderProducts();
+  });
+
+  document.getElementById("onlyCompared").addEventListener("change", (e) => {
+    state.onlyCompared = e.target.checked;
+    state.pageLimit = 24;
+    renderProducts();
+  });
+
+  document.getElementById("onlySmtPickup").addEventListener("change", (e) => {
+    state.onlySmtPickup = e.target.checked;
+    state.pageLimit = 24;
+    renderProducts();
+  });
+
+  document.getElementById("onlyCanasta").addEventListener("change", (e) => {
+    state.onlyCanasta = e.target.checked;
+    state.pageLimit = 24;
+    renderProducts();
+  });
+
+  document.getElementById("dayTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-day]");
+    if (!btn) return;
+    state.selectedDay = btn.dataset.day;
+    renderCalendar();
+  });
+
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    state.sortBy = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("openCartBtn").addEventListener("click", () => openCart(true));
+  document.getElementById("closeCartBtn").addEventListener("click", () => openCart(false));
+  document.getElementById("drawerBackdrop").addEventListener("click", () => openCart(false));
+
+  document.getElementById("openTipBtn").addEventListener("click", () => openTipModal(true));
+  document.getElementById("closeTipBtn").addEventListener("click", () => openTipModal(false));
+  document.getElementById("tipBackdrop").addEventListener("click", () => openTipModal(false));
+
+  document.getElementById("tipForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const prod = document.getElementById("tipProduct").value.trim();
+    const price = document.getElementById("tipPrice").value.trim();
+    const store = document.getElementById("tipStore").value.trim();
+    const msg = `¡Hola Canuto! Paso un dato en Tucumán:\n• Producto: ${prod}\n• Precio: ${price}\n• Comercio: ${store}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    e.target.reset();
+    openTipModal(false);
+    showToast("Dato listo para enviar por WhatsApp");
+  });
+
+  document.body.addEventListener("click", (e) => {
+    const storyBtn = e.target.closest("[data-story]");
+    if (storyBtn) {
+      const sid = storyBtn.dataset.story;
+      if (storyBtn.dataset.scroll) {
+        document.querySelector(storyBtn.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      state.category = sid;
+      state.storeFilter = "all";
+      state.pageLimit = 24;
+      renderStories();
+      renderProducts();
+      document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const couponBtn = e.target.closest("[data-coupon-promo]");
+    if (couponBtn) {
+      const pid = couponBtn.dataset.couponPromo;
+      const nextId = state.promo.id === pid ? "none" : pid;
+      state.promo = nextId === "none"
+        ? { id: "none", label: "Sin promo", pct: 0 }
+        : { id: pid, label: couponBtn.dataset.couponLabel, pct: Number(couponBtn.dataset.couponPct) };
+      renderCoupons();
+      renderProducts();
+      renderSamsungSection();
+      showToast(state.promo.pct ? `Simulando ${state.promo.label}` : "Promo desactivada");
+      return;
+    }
+
+    const flyerCard = e.target.closest("[data-flyer-store]");
+    if (flyerCard) {
+      state.category = "all";
+      state.storeFilter = flyerCard.dataset.flyerStore;
+      state.pageLimit = 24;
+      renderStories();
+      renderProducts();
+      document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const cartToggle = e.target.closest("[data-cart-toggle]");
+    if (cartToggle) {
+      const id = cartToggle.dataset.cartToggle;
+      state.cart = state.cart.includes(id) ? state.cart.filter((x) => x !== id) : [...state.cart, id];
+      saveCart();
+      renderProducts();
+      renderSamsungSection();
+      return;
+    }
+
+    const cartRemove = e.target.closest("[data-cart-remove]");
+    if (cartRemove) {
+      state.cart = state.cart.filter((x) => x !== cartRemove.dataset.cartRemove);
+      saveCart();
+      renderCartDrawer();
+      renderProducts();
+      return;
+    }
+
+    if (e.target.id === "loadMoreBtn") {
+      state.pageLimit += 24;
+      renderProducts();
+    }
+  });
+}
+
+async function init() {
+  bindEvents();
+  saveCart();
+  renderStories();
+  renderCalendar();
+  renderCoupons();
+  renderUtilities();
+  renderFlyers();
+  try {
+    const resp = await fetch(`data/catalog.json?v=${Date.now()}`);
+    state.catalog = await resp.json();
+    renderProducts();
+    renderCanastaSection();
+    renderSamsungSection();
+    renderCommunitySources();
+  } catch (err) {
+    document.getElementById("productGrid").innerHTML = `<div class="empty-state">Error cargando catalog.json.</div>`;
+    console.error(err);
+  }
+}
+
+init();

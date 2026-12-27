@@ -1,0 +1,155 @@
+{
+  "notes": "Ofertas semanales extraídas de folletos/redes oficiales. Gómez Pardo no publicó folleto con precios en su web hoy; agregar ítems aquí cuando publique su próximo folleto.",
+  "offers": [
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Queso Cremoso Capo x 1 kg",
+      "brand": "Capo",
+      "price": 7400,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "queso cremoso"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Tira de Asado Mantica x kg",
+      "brand": "Capo",
+      "price": 16990,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "asado"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Carré / Pechito de Cerdo x kg",
+      "brand": "Capo",
+      "price": 7200,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "cerdo"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Cuarto Trasero de Pollo x kg",
+      "brand": "Capo",
+      "price": 2799,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "pollo"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Aceite Girasol Cocinero 900 ml",
+      "brand": "Cocinero",
+      "price": 4500,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "aceite girasol"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Fideo Don Vicente 500 g",
+      "brand": "Don Vicente",
+      "price": 1150,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "don vicente"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Leche Yummy 1 lt",
+      "brand": "Yummy",
+      "price": 1650,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "leche"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Café La Virginia Clásico Super Pack 200 g",
+      "brand": "La Virginia",
+      "price": 5980,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "cafe"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Jabón Líquido Ala Clásico 3 lt",
+      "brand": "Ala",
+      "price": 5790,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "jabon ala"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Detergente Magistral 300 ml",
+      "brand": "Magistral",
+      "price": 1390,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "magistral"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Gaseosa Pepsi / Mirinda / 7Up 2.25 lt",
+      "brand": "Pepsi",
+      "price": 2099,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "pepsi"
+    },
+    {
+      "store_id": "capo",
+      "category": "supermercados",
+      "name": "Cerveza Corona Botella 355 cc",
+      "brand": "Corona",
+      "price": 1250,
+      "url": "https://autoserviciocapo.com.ar/ofertas/",
+      "image": "https://autoserviciocapo.com.ar/wp-content/uploads/2026/05/SaveClip.App_691343049_18150798388481121_2305680073903684519_n.jpg",
+      "query": "corona"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Aire Acondicionado Split Inverter Frío/Calor Philco 3225 Fg / 3750W (Retiro SMT)",
+      "brand": "Philco",
+      "price": 1015335,
+      "url": "https://meli.la/2ekJqPk",
+      "image": "",
+      "query": "aire acondicionado"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Aire Acondicionado Philco Split Frío/Calor 6300W PHS60HA4CN (Retiro SMT)",
+      "brand": "Philco",
+      "price": 1403084,
+      "url": "https://meli.la/1TKmjU8",
+      "image": "",
+      "query": "aire acondicionado"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Aire Acondicionado Philco Split Inverter 7300W Frío/Calor PHIN73HC2AN (Retiro SMT)",
+      "brand": "Philco",
+      "price": 1849999,
+      "url": "https://meli.la/2xUmwgG",
+      "image": "",
+      "query": "aire acondicionado"
+    }
+  ]
+}
