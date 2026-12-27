@@ -35,9 +35,13 @@ jobs:
 
       - name: Run daily scraper & WhatsApp digest
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 scraper/scrape.py
           python3 scraper/digest_whatsapp.py
+          python3 scraper/telegram_post.py
 
       - name: Commit updated catalog
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

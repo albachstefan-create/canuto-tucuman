@@ -1,0 +1,18 @@
+{
+  "name": "Canuto — Precios en Tucumán",
+  "short_name": "Canuto",
+  "description": "Ofertas, cupones, nafta y comparación de precios en San Miguel de Tucumán.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1321",
+  "theme_color": "#0d1321",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "logo-canuto.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

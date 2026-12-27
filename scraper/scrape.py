@@ -168,9 +168,10 @@ CATEGORY_QUERIES = {
     "supermercados": [
         "yerba playadito", "aceite girasol", "leche entera", "arroz", "cafe",
         "azucar", "harina", "don vicente", "magistral", "jabon ala", "pepsi", "corona",
+        "panales", "cuaderno", "mochila",
     ],
     "construccion": ["cemento", "pintura latex", "taladro", "amoladora", "ceramico"],
-    "farmacias": ["protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo"],
+    "farmacias": ["protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo", "panales"],
 }
 
 SMT_PICKUP_STORES = {

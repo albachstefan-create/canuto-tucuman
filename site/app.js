@@ -5,6 +5,8 @@ const STORIES = [
   { id: "supermercados", label: "Supermercados", svg: `<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>` },
   { id: "electro", label: "Electro", svg: `<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/>` },
   { id: "farmacias", label: "Farmacias", svg: `<path d="M12 5v14"/><path d="M5 12h14"/>` },
+  { id: "panales", label: "Pañales", search: "pañal", svg: `<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>` },
+  { id: "utiles", label: "Útiles", search: "cuaderno", svg: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
   { id: "construccion", label: "Corralones", svg: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>` },
   { id: "nafta", label: "Nafta", scroll: "#utilidad", svg: `<path d="M3 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M13 10h4l2 2v7a2 2 0 0 1-2 2h-1"/><path d="M6 7h4"/>` },
   { id: "comida", label: "Comida", scroll: "#utilidad", svg: `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>` },
@@ -129,7 +131,7 @@ function renderStories() {
   row.innerHTML = STORIES.map((s) => {
     const active = state.category === s.id ? "active" : "";
     return `
-      <button class="story-item ${active}" data-story="${s.id}" ${s.scroll ? `data-scroll="${s.scroll}"` : ""} type="button">
+      <button class="story-item ${active}" data-story="${s.id}" ${s.scroll ? `data-scroll="${s.scroll}"` : ""} ${s.search ? `data-story-search="${s.search}"` : ""} type="button">
         <div class="story-circle">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${s.svg}</svg>
         </div>
@@ -605,6 +607,11 @@ function openTipModal(open) {
   document.getElementById("tipModal").hidden = !open;
 }
 
+function openB2bModal(open) {
+  document.getElementById("b2bBackdrop").hidden = !open;
+  document.getElementById("b2bModal").hidden = !open;
+}
+
 function bindEvents() {
   document.getElementById("searchInput").addEventListener("input", (e) => {
     state.search = e.target.value;
@@ -651,6 +658,22 @@ function bindEvents() {
   document.getElementById("closeTipBtn").addEventListener("click", () => openTipModal(false));
   document.getElementById("tipBackdrop").addEventListener("click", () => openTipModal(false));
 
+  document.getElementById("openB2bBtn").addEventListener("click", () => openB2bModal(true));
+  document.getElementById("closeB2bBtn").addEventListener("click", () => openB2bModal(false));
+  document.getElementById("b2bBackdrop").addEventListener("click", () => openB2bModal(false));
+
+  document.getElementById("b2bForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const store = document.getElementById("b2bStore").value.trim();
+    const cat = document.getElementById("b2bCategory").value.trim();
+    const contact = document.getElementById("b2bContact").value.trim();
+    const msg = `Hola Canuto! Quiero un reporte gratis de precios de competencia en Tucumán:\n• Comercio: ${store}\n• Rubro: ${cat}\n• Contacto: ${contact}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    e.target.reset();
+    openB2bModal(false);
+    showToast("Solicitud B2B lista para enviar por WhatsApp");
+  });
+
   document.getElementById("tipForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const prod = document.getElementById("tipProduct").value.trim();
@@ -671,8 +694,21 @@ function bindEvents() {
         document.querySelector(storyBtn.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
         return;
       }
+      if (storyBtn.dataset.storySearch) {
+        state.category = "all";
+        state.storeFilter = "all";
+        state.search = storyBtn.dataset.storySearch;
+        document.getElementById("searchInput").value = state.search;
+        state.pageLimit = 24;
+        renderStories();
+        renderProducts();
+        document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
       state.category = sid;
       state.storeFilter = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
       state.pageLimit = 24;
       renderStories();
       renderProducts();
@@ -740,6 +776,9 @@ function bindEvents() {
 }
 
 async function init() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
   bindEvents();
   saveCart();
   renderStories();

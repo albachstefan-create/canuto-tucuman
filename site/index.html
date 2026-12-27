@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Canuto — Ofertas, cupones y precios en Tucumán</title>
+  <meta name="description" content="Compará precios de supermercados, electro, corralones, farmacias y nafta en San Miguel de Tucumán. Cupones, historial de 14 días y folletos locales." />
+  <meta name="theme-color" content="#0d1321" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Canuto — Ofertas y comparador de precios en Tucumán" />
+  <meta property="og:description" content="Encontrá el precio más barato en San Miguel de Tucumán: súper, electro, corralones, farmacias y nafta hoy." />
+  <meta property="og:image" content="https://albachstefan-create.github.io/canuto-tucuman/logo-canuto.jpg" />
+  <meta property="og:url" content="https://albachstefan-create.github.io/canuto-tucuman/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo-canuto.jpg" />
   <link rel="icon" type="image/jpeg" href="logo-canuto.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -250,10 +260,39 @@
       <div>
         <strong class="footer-heading">Comercios y PYMEs</strong>
         <p>¿Tenés un comercio en San Miguel de Tucumán? Publicá tus ofertas semanales o pedí un reporte de competencia.</p>
-        <a class="footer-cta" href="https://wa.me/?text=Hola%20Canuto%2C%20tengo%20un%20comercio%20en%20Tucum%C3%A1n%20y%20quiero%20sumar%20mis%20ofertas" target="_blank" rel="noopener noreferrer">Sumar mi comercio →</a>
+        <button class="footer-cta" id="openB2bBtn" type="button" style="background:none;border:none;padding:0;font-family:inherit;font-size:12.5px;cursor:pointer;">Pedir reporte gratis de competencia →</button>
       </div>
     </div>
   </footer>
+
+  <!-- B2B Lead Modal -->
+  <div class="modal-backdrop" id="b2bBackdrop" hidden></div>
+  <div class="tip-modal" id="b2bModal" role="dialog" aria-labelledby="b2bModalTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3 id="b2bModalTitle">Canuto B2B · Reporte para Comercios</h3>
+        <p>Recibí una muestra gratis comparando tus precios contra competidores de Tucumán.</p>
+      </div>
+      <button class="close-btn" id="closeB2bBtn" type="button" aria-label="Cerrar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <form class="tip-form" id="b2bForm">
+      <label>
+        <span>Nombre de tu comercio</span>
+        <input type="text" id="b2bStore" placeholder="Ej. Corralón Norte / Farmacia Centro" required />
+      </label>
+      <label>
+        <span>Rubro</span>
+        <input type="text" id="b2bCategory" placeholder="Ej. Electro / Supermercado / Corralón" required />
+      </label>
+      <label>
+        <span>Tu WhatsApp o Email</span>
+        <input type="text" id="b2bContact" placeholder="Ej. 381-555-1234" required />
+      </label>
+      <button class="cart-btn" type="submit" style="width:100%;justify-content:center;">Solicitar reporte gratis por WhatsApp</button>
+    </form>
+  </div>
 
   <script src="app.js"></script>
 </body>
