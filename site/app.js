@@ -171,26 +171,25 @@ function renderDealCard(p) {
   const hasOld = p.list_max && p.list_max > p.best_price;
 
   let compareBlock = "";
-  if (p.store_count > 1) {
-    const rows = p.offers.slice(0, 4).map((o, idx) => {
-      const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155" };
-      const bestCls = idx === 0 ? "is-best" : "";
-      const tag = idx === 0 ? " · Mejor" : "";
-      return `
-        <a class="store-compare-row ${bestCls}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="store-compare-left">
-            <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
-            <span>${escapeHtml(o.store_name)}${tag}</span>
-          </span>
-          <span class="store-compare-price">${formatARS(applyPromo(o.price))}</span>
-        </a>
-      `;
-    }).join("");
-    compareBlock = `
-      <p class="deal-compare-note">Mejor contra todos (${p.store_count} tiendas) · Ahorrás ${formatARS(p.spread_ars)}</p>
-      <div class="store-compare-list">${rows}</div>
+  const headerNote = p.store_count > 1
+    ? `<p class="deal-compare-note">Mejor contra todos (${p.store_count} tiendas) · Ahorrás ${formatARS(p.spread_ars)}</p>`
+    : "";
+  const rows = p.offers.slice(0, 4).map((o, idx) => {
+    const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155" };
+    const isBest = p.store_count > 1 && idx === 0;
+    const bestCls = isBest ? "is-best" : "";
+    const tag = isBest ? " · Mejor" : (o.store_id === "capo" ? " · Folleto" : "");
+    return `
+      <a class="store-compare-row ${bestCls}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="store-compare-left">
+          <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
+          <span>${escapeHtml(o.store_name)}${tag}</span>
+        </span>
+        <span class="store-compare-price">${formatARS(applyPromo(o.price))}</span>
+      </a>
     `;
-  }
+  }).join("");
+  compareBlock = `${headerNote}<div class="store-compare-list">${rows}</div>`;
   const unitLine = p.unit_price && p.unit_label
     ? `<span class="deal-unit">(${formatARS(applyPromo(p.unit_price))} / ${p.unit_label})</span>`
     : "";
@@ -583,18 +582,30 @@ function renderCommunitySources() {
 
 function renderFlyers() {
   document.getElementById("flyerPosters").innerHTML = `
-    <div class="flyer-store-card" data-flyer-store="capo">
-      <div class="flyer-monogram">CAPO</div>
-      <div><h3>Autoservicio Capo</h3><p>12 ofertas semanales · Week Sale</p></div>
-    </div>
     <div class="flyer-store-card" data-flyer-store="portal_express">
-      <div class="flyer-monogram">PORTAL</div>
-      <div><h3>Portal Distribuidora</h3><p>47 productos locales · Envíos SMT</p></div>
+      <div class="flyer-monogram" style="background:#0284c7;color:#fff;border-color:#0284c7;">PRT</div>
+      <div><h3>Portal Distribuidora Express</h3><p>47 productos en vivo · Envíos en SMT</p></div>
     </div>
-    <div class="flyer-store-card" data-flyer-store="gomezpardo">
-      <div class="flyer-monogram">GP</div>
-      <div><h3>Gómez Pardo</h3><p>Próximo folleto semanal · Tucumán</p></div>
+    <div class="flyer-store-card" data-flyer-store="capo">
+      <div class="flyer-monogram" style="background:#b91c1c;color:#fff;border-color:#b91c1c;">CAPO</div>
+      <div><h3>Autoservicio Capo</h3><p>12 ofertas semanales · Week Sale Tucumán</p></div>
     </div>
+    <div class="flyer-store-card" data-flyer-store="carrefour">
+      <div class="flyer-monogram" style="background:#1d4ed8;color:#fff;border-color:#1d4ed8;">CF</div>
+      <div><h3>Carrefour Tucumán</h3><p>Hiper Av. Roca y Av. Perón · Catálogo en vivo</p></div>
+    </div>
+    <div class="flyer-store-card" data-flyer-store="masonline">
+      <div class="flyer-monogram" style="background:#0f766e;color:#fff;border-color:#0f766e;">CM</div>
+      <div><h3>ChangoMás</h3><p>Av. Mate de Luna y Zona Este · Catálogo en vivo</p></div>
+    </div>
+    <a class="flyer-store-card" href="https://larotondamayorista.com.ar/tucuman/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+      <div class="flyer-monogram" style="background:#0d1321;color:#fff;border-color:#0d1321;">ROT</div>
+      <div><h3>La Rotonda de Lácteos</h3><p>Av. Colón 651, SMT · Acceso minorista y mayorista →</p></div>
+    </a>
+    <a class="flyer-store-card" href="https://www.gomezpardo.com.ar/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+      <div class="flyer-monogram" style="background:#b45309;color:#fff;border-color:#b45309;">GP</div>
+      <div><h3>Gómez Pardo</h3><p>Sucursales en SMT y Yerba Buena · Ver web →</p></div>
+    </a>
   `;
 }
 
