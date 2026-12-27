@@ -10,14 +10,16 @@ stores operating in San Miguel de Tucumán across 4 categories:
 Outputs normalized + cross-store grouped JSON for the static web app.
 """
 
+import csv
 import html
+import io
 import json
 import re
 import unicodedata
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -549,6 +551,76 @@ def scrape_epic_freebies() -> list:
     return results
 
 
+def scrape_tucuman_fuel() -> dict:
+    """Fetch latest official pump prices for San Miguel de Tucumán & Yerba Buena from datos.energia.gob.ar."""
+    pkg_url = "https://datos.energia.gob.ar/api/3/action/package_show?id=precios-en-surtidor"
+    try:
+        pkg = fetch_json(pkg_url, timeout=15)
+        resources = pkg.get("result", {}).get("resources", [])
+        csv_url = next((r.get("url") for r in resources if (r.get("format") or "").upper() == "CSV"), "")
+        if not csv_url:
+            return {}
+        req = urllib.request.Request(csv_url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            text = resp.read().decode("utf-8", errors="replace")
+    except Exception:
+        return {}
+
+    reader = csv.DictReader(io.StringIO(text))
+    rows = []
+    max_dt = None
+    for row in reader:
+        prov = (row.get("provincia") or "").upper()
+        loc = (row.get("localidad") or "").upper()
+        if "TUCUMAN" not in prov or row.get("tipohorario") != "Diurno":
+            continue
+        if "SAN MIGUEL" not in loc and "YERBA BUENA" not in loc:
+            continue
+        fv = (row.get("fecha_vigencia") or "")[:10]
+        try:
+            dt = datetime.strptime(fv, "%Y-%m-%d")
+            price = float(row.get("precio") or 0)
+        except ValueError:
+            continue
+        if price <= 0:
+            continue
+        if max_dt is None or dt > max_dt:
+            max_dt = dt
+        rows.append((dt, row, price))
+
+    if not max_dt:
+        return {}
+
+    cutoff = max_dt - timedelta(days=90)
+    by_fuel = {}
+    label_map = {
+        "Nafta (súper) entre 92 y 95 Ron": "Nafta Súper",
+        "Nafta (premium) de más de 95 Ron": "Nafta Premium",
+        "GNC": "GNC",
+        "Gas Oil Grado 2": "Gas Oil Común",
+        "Gas Oil Grado 3": "Gas Oil Premium",
+    }
+
+    for dt, row, price in rows:
+        if dt < cutoff:
+            continue
+        raw_prod = row.get("producto") or ""
+        fuel_name = label_map.get(raw_prod, raw_prod)
+        by_fuel.setdefault(fuel_name, []).append({
+            "brand": (row.get("empresabandera") or row.get("empresa") or "").strip(),
+            "address": (row.get("direccion") or "").strip().title(),
+            "localidad": (row.get("localidad") or "").strip().title(),
+            "price": round(price, 2),
+            "updated": dt.strftime("%d/%m/%Y"),
+        })
+
+    summary = {}
+    for fuel_name, entries in by_fuel.items():
+        entries.sort(key=lambda x: x["price"])
+        summary[fuel_name] = entries[:5]
+    return {"as_of": max_dt.strftime("%d/%m/%Y"), "fuels": summary}
+
+
 def main():
     tasks = []
     for store_id, store in STORES.items():
@@ -581,11 +653,13 @@ def main():
             community_sources = []
 
     products = group_products(all_offers)
+    fuel_tucuman = scrape_tucuman_fuel()
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "city": "San Miguel de Tucumán",
         "stores": STORES,
         "community_sources": community_sources,
+        "fuel_tucuman": fuel_tucuman,
         "categories": {
             "electro": "Electro & Climatización",
             "supermercados": "Supermercados & Mayoristas",

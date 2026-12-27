@@ -330,6 +330,31 @@ function renderCoupons() {
   }).join("");
 }
 
+function renderFuelPanel() {
+  const panel = document.getElementById("fuelPanel");
+  const fuelData = state.catalog.fuel_tucuman || {};
+  const fuels = fuelData.fuels || {};
+  const order = ["Nafta Súper", "Nafta Premium", "GNC", "Gas Oil Común"];
+  const cards = order
+    .filter((k) => fuels[k] && fuels[k].length)
+    .map((fuelName) => {
+      const rows = fuels[fuelName].slice(0, 3).map((st) => `
+        <li>
+          <span><strong>${escapeHtml(st.brand)}</strong> · ${escapeHtml(st.address)}</span>
+          <span class="fuel-price">${formatARS(st.price)}</span>
+        </li>
+      `).join("");
+      return `
+        <div class="fuel-card">
+          <span class="cal-badge">Surtidor SMT · ${escapeHtml(fuelData.as_of || "Oficial")}</span>
+          <h3>${escapeHtml(fuelName)}</h3>
+          <ul class="fuel-list">${rows}</ul>
+        </div>
+      `;
+    });
+  panel.innerHTML = cards.join("");
+}
+
 function renderUtilities() {
   const grid = document.getElementById("utilityGrid");
   grid.innerHTML = UTILITIES.map((u) => `
@@ -561,6 +586,7 @@ async function init() {
     renderProducts();
     renderCanastaSection();
     renderSamsungSection();
+    renderFuelPanel();
     renderCommunitySources();
   } catch (err) {
     document.getElementById("productGrid").innerHTML = `<div class="empty-state">Error cargando catalog.json.</div>`;

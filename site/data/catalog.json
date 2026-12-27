@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:53:16.408428+00:00",
+  "generated_at": "2026-12-27T20:55:25.301606+00:00",
   "city": "San Miguel de Tucumán",
   "stores": {
     "maxihogar": {
@@ -161,6 +161,196 @@
       "focus": "Ofertas minoristas y mayoristas en Tucumán"
     }
   ],
+  "fuel_tucuman": {
+    "as_of": "02/11/2026",
+    "fuels": {
+      "Gas Oil Común": [
+        {
+          "brand": "GULF",
+          "address": "Avenida Siria 1968",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2419.0,
+          "updated": "01/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Camino Del Peru 650",
+          "localidad": "Yerba Buena",
+          "price": 2467.0,
+          "updated": "23/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Avenida Belgrano 4300",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2475.0,
+          "updated": "30/10/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Lavalle 2298",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2527.0,
+          "updated": "23/09/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Av. Roca 500",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2579.0,
+          "updated": "02/11/2026"
+        }
+      ],
+      "Gas Oil Premium": [
+        {
+          "brand": "GULF",
+          "address": "Avenida Siria 1968",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2629.0,
+          "updated": "01/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Camino Del Peru 650",
+          "localidad": "Yerba Buena",
+          "price": 2672.0,
+          "updated": "23/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Avenida Belgrano 4300",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2682.0,
+          "updated": "30/10/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Lavalle 2298",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2792.0,
+          "updated": "23/09/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Av. Roca 500",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2859.0,
+          "updated": "02/11/2026"
+        }
+      ],
+      "GNC": [
+        {
+          "brand": "GULF",
+          "address": "Avenida Siria 1968",
+          "localidad": "San Miguel De Tucuman",
+          "price": 1016.0,
+          "updated": "26/09/2026"
+        },
+        {
+          "brand": "BLANCA",
+          "address": "Chacabuco 1013",
+          "localidad": "San Miguel De Tucuman",
+          "price": 1016.0,
+          "updated": "23/09/2026"
+        },
+        {
+          "brand": "BLANCA",
+          "address": "Av. Colon 698",
+          "localidad": "San Miguel De Tucuman",
+          "price": 1016.0,
+          "updated": "23/09/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Avenida Belgrano 4300",
+          "localidad": "San Miguel De Tucuman",
+          "price": 1032.0,
+          "updated": "24/10/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Avenida Mitre 385",
+          "localidad": "San Miguel De Tucuman",
+          "price": 1035.0,
+          "updated": "02/11/2026"
+        }
+      ],
+      "Nafta Premium": [
+        {
+          "brand": "GULF",
+          "address": "Avenida Siria 1968",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2369.0,
+          "updated": "01/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Camino Del Peru 650",
+          "localidad": "Yerba Buena",
+          "price": 2407.0,
+          "updated": "23/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Avenida Belgrano 4300",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2416.0,
+          "updated": "30/10/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Lavalle 2298",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2549.0,
+          "updated": "23/09/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Av. Roca 500",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2579.0,
+          "updated": "02/11/2026"
+        }
+      ],
+      "Nafta Súper": [
+        {
+          "brand": "GULF",
+          "address": "Avenida Siria 1968",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2209.0,
+          "updated": "01/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Camino Del Peru 650",
+          "localidad": "Yerba Buena",
+          "price": 2236.0,
+          "updated": "23/10/2026"
+        },
+        {
+          "brand": "REFINOR",
+          "address": "Avenida Belgrano 4300",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2243.0,
+          "updated": "30/10/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Lavalle 2298",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2281.0,
+          "updated": "23/09/2026"
+        },
+        {
+          "brand": "SHELL C.A.P.S.A.",
+          "address": "Av. Roca 500",
+          "localidad": "San Miguel De Tucuman",
+          "price": 2329.0,
+          "updated": "02/11/2026"
+        }
+      ]
+    }
+  },
   "categories": {
     "electro": "Electro & Climatización",
     "supermercados": "Supermercados & Mayoristas",
@@ -1211,20 +1401,6 @@
       "store_count": 4,
       "offers": [
         {
-          "store_id": "carrefour",
-          "store_name": "Carrefour",
-          "category": "supermercados",
-          "name": "Detergente Magistral Ultra de limón Doy Pack 450 ml",
-          "brand": "Magistral",
-          "ean": "7790990003787",
-          "price": 4709.0,
-          "list_price": 4709.0,
-          "max_no_interest_installments": 3,
-          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/776075/7790990003787_01.jpg?v=639004775780670000",
-          "url": "https://www.carrefour.com.ar/detergente-magistral-ultra-de-limon-doy-pack-450-ml-753541/p",
-          "query": "magistral"
-        },
-        {
           "store_id": "jumbo",
           "store_name": "Jumbo",
           "category": "supermercados",
@@ -1236,6 +1412,20 @@
           "max_no_interest_installments": 30,
           "image": "https://jumboargentina.vteximg.com.br/arquivos/ids/892979/Detergente-Ultra-Lim-n-Doy-Pack-X-450-Ml-Magistral-1-1030447.jpg?v=639003731827600000",
           "url": "https://www.jumbo.com.ar/detergente-ultra-limon-doy-pack-x-450-ml-magistral/p",
+          "query": "magistral"
+        },
+        {
+          "store_id": "carrefour",
+          "store_name": "Carrefour",
+          "category": "supermercados",
+          "name": "Detergente Magistral Ultra de limón Doy Pack 450 ml",
+          "brand": "Magistral",
+          "ean": "7790990003787",
+          "price": 4709.0,
+          "list_price": 4709.0,
+          "max_no_interest_installments": 3,
+          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/776075/7790990003787_01.jpg?v=639004775780670000",
+          "url": "https://www.carrefour.com.ar/detergente-magistral-ultra-de-limon-doy-pack-450-ml-753541/p",
           "query": "magistral"
         },
         {
@@ -2204,7 +2394,7 @@
         },
         {
           "id": "supermercados::ean::7792180137937",
-          "name": "Aceite De Girasol 900 Ml Pureza",
+          "name": "Aceite de girasol Pureza 900 cc",
           "price": 4779.0,
           "unit_price": 5310.0,
           "unit_label": "L",
@@ -3935,20 +4125,6 @@
           "query": "don vicente"
         },
         {
-          "store_id": "carrefour",
-          "store_name": "Carrefour",
-          "category": "supermercados",
-          "name": "Fideos fettuccini Don Vicente de morrón 500 grs.",
-          "brand": "Don Vicente",
-          "ean": "7790070337207",
-          "price": 4800.0,
-          "list_price": 4800.0,
-          "max_no_interest_installments": 3,
-          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/914138/7790070337207_01.jpg?v=639222259511300000",
-          "url": "https://www.carrefour.com.ar/fideos-fettuccini-don-vicente-de-morron-500-grs-759613/p",
-          "query": "don vicente"
-        },
-        {
           "store_id": "jumbo",
           "store_name": "Jumbo",
           "category": "supermercados",
@@ -3960,6 +4136,20 @@
           "max_no_interest_installments": 30,
           "image": "https://jumboargentina.vteximg.com.br/arquivos/ids/923586/7790070337207.jpg?v=639219708481430000",
           "url": "https://www.jumbo.com.ar/fideos-fetuccine-morron-500g-don-vicente/p",
+          "query": "don vicente"
+        },
+        {
+          "store_id": "carrefour",
+          "store_name": "Carrefour",
+          "category": "supermercados",
+          "name": "Fideos fettuccini Don Vicente de morrón 500 grs.",
+          "brand": "Don Vicente",
+          "ean": "7790070337207",
+          "price": 4800.0,
+          "list_price": 4800.0,
+          "max_no_interest_installments": 3,
+          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/914138/7790070337207_01.jpg?v=639222259511300000",
+          "url": "https://www.carrefour.com.ar/fideos-fettuccini-don-vicente-de-morron-500-grs-759613/p",
           "query": "don vicente"
         }
       ],
@@ -4023,20 +4213,6 @@
           "query": "don vicente"
         },
         {
-          "store_id": "carrefour",
-          "store_name": "Carrefour",
-          "category": "supermercados",
-          "name": "Fideos fettuccini Don Vicente de zapallo y zanahoria 500 grs.",
-          "brand": "Don Vicente",
-          "ean": "7790070337214",
-          "price": 4800.0,
-          "list_price": 4800.0,
-          "max_no_interest_installments": 3,
-          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/888732/7790070337214_01.jpg.jpg?v=639162822684030000",
-          "url": "https://www.carrefour.com.ar/fideos-fettuccini-don-vicente-de-zapallo-y-zanahoria-500-grs-759612/p",
-          "query": "don vicente"
-        },
-        {
           "store_id": "jumbo",
           "store_name": "Jumbo",
           "category": "supermercados",
@@ -4048,6 +4224,20 @@
           "max_no_interest_installments": 30,
           "image": "https://jumboargentina.vteximg.com.br/arquivos/ids/923587/7790070337214.jpg?v=639219708696600000",
           "url": "https://www.jumbo.com.ar/fideos-fettuc-zap-zan-500g-don-vicente/p",
+          "query": "don vicente"
+        },
+        {
+          "store_id": "carrefour",
+          "store_name": "Carrefour",
+          "category": "supermercados",
+          "name": "Fideos fettuccini Don Vicente de zapallo y zanahoria 500 grs.",
+          "brand": "Don Vicente",
+          "ean": "7790070337214",
+          "price": 4800.0,
+          "list_price": 4800.0,
+          "max_no_interest_installments": 3,
+          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/888732/7790070337214_01.jpg.jpg?v=639162822684030000",
+          "url": "https://www.carrefour.com.ar/fideos-fettuccini-don-vicente-de-zapallo-y-zanahoria-500-grs-759612/p",
           "query": "don vicente"
         }
       ],
@@ -4111,20 +4301,6 @@
           "query": "don vicente"
         },
         {
-          "store_id": "carrefour",
-          "store_name": "Carrefour",
-          "category": "supermercados",
-          "name": "Fideos fettuccini Don Vicente espinaca 500 g.",
-          "brand": "Don Vicente",
-          "ean": "7790070321664",
-          "price": 4800.0,
-          "list_price": 4800.0,
-          "max_no_interest_installments": 3,
-          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/348338/7790070321664_01.jpg?v=638240061101270000",
-          "url": "https://www.carrefour.com.ar/fideos-fettuccini-don-vicente-espinaca-500-g/p",
-          "query": "don vicente"
-        },
-        {
           "store_id": "jumbo",
           "store_name": "Jumbo",
           "category": "supermercados",
@@ -4136,6 +4312,20 @@
           "max_no_interest_installments": 30,
           "image": "https://jumboargentina.vteximg.com.br/arquivos/ids/923574/7790070321664.jpg?v=639219701146630000",
           "url": "https://www.jumbo.com.ar/fideos-al-huevo-fetuccini-de-espinaca-don-vicente-x500-gr-2/p",
+          "query": "don vicente"
+        },
+        {
+          "store_id": "carrefour",
+          "store_name": "Carrefour",
+          "category": "supermercados",
+          "name": "Fideos fettuccini Don Vicente espinaca 500 g.",
+          "brand": "Don Vicente",
+          "ean": "7790070321664",
+          "price": 4800.0,
+          "list_price": 4800.0,
+          "max_no_interest_installments": 3,
+          "image": "https://carrefourar.vteximg.com.br/arquivos/ids/348338/7790070321664_01.jpg?v=638240061101270000",
+          "url": "https://www.carrefour.com.ar/fideos-fettuccini-don-vicente-espinaca-500-g/p",
           "query": "don vicente"
         }
       ],
@@ -6743,11 +6933,11 @@
     },
     {
       "id": "supermercados::ean::7792180137937",
-      "name": "Aceite De Girasol 900 Ml Pureza",
-      "brand": "PUREZA",
+      "name": "Aceite de girasol Pureza 900 cc",
+      "brand": "Pureza",
       "category": "supermercados",
       "ean": "7792180137937",
-      "image": "https://jumboargentina.vteximg.com.br/arquivos/ids/591712/Aceite-Girasol-Pureza-0-9l-1-850473.jpg?v=637290848777400000",
+      "image": "https://carrefourar.vteximg.com.br/arquivos/ids/884071/7792180137937_02.jpg?v=639159342831630000",
       "query": "aceite girasol",
       "best_price": 4779.0,
       "list_max": 4900.0,
@@ -11149,11 +11339,11 @@
     },
     {
       "id": "supermercados::ean::7792540294607",
-      "name": "Azúcar Ledesma Rubio Mascabo 800 G",
+      "name": "Azúcar mascabo Ledesma 800 g.",
       "brand": "Ledesma",
       "category": "supermercados",
       "ean": "7792540294607",
-      "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/325849/0779254029460-01-11360.jpg?v=639306114200630000",
+      "image": "https://carrefourar.vteximg.com.br/arquivos/ids/945142/7792540294607_02.jpg?v=639269840866300000",
       "query": "azucar",
       "best_price": 2336.65,
       "list_max": 2749.0,
@@ -15052,37 +15242,23 @@
     },
     {
       "id": "supermercados::ean::7891000288801",
-      "name": "Cereal Nesfit® Sin Azúcar 200 G",
-      "brand": "Nestle Fitness",
+      "name": "Nesfit Cereal Sin Azúcar 220 grs",
+      "brand": "Nesfit",
       "category": "supermercados",
       "ean": "7891000288801",
-      "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/274759/0789100028880-02-15991.jpg?v=639136081529370000",
+      "image": "https://carrefourar.vteximg.com.br/arquivos/ids/854274/7891000288801_01.jpg?v=639122872805630000",
       "query": "azucar",
       "best_price": 3323.4,
       "list_max": 5539.0,
       "highest_price": 3323.4,
       "spread_ars": 0.0,
       "discount_pct": 40,
-      "unit_price": 16617.0,
+      "unit_price": 15106.36,
       "unit_label": "kg",
       "pickup_smt": true,
       "is_canasta": true,
       "store_count": 2,
       "offers": [
-        {
-          "store_id": "masonline",
-          "store_name": "ChangoMás",
-          "category": "supermercados",
-          "name": "Cereal Nesfit® Sin Azúcar 200 G",
-          "brand": "Nestle Fitness",
-          "ean": "7891000288801",
-          "price": 3323.4,
-          "list_price": 5539.0,
-          "max_no_interest_installments": 4,
-          "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/274759/0789100028880-02-15991.jpg?v=639136081529370000",
-          "url": "https://www.masonline.com.ar/cereal-matinal-nestle-sin-azucar-nesfit-220g-2/p",
-          "query": "azucar"
-        },
         {
           "store_id": "carrefour",
           "store_name": "Carrefour",
@@ -15095,6 +15271,20 @@
           "max_no_interest_installments": 3,
           "image": "https://carrefourar.vteximg.com.br/arquivos/ids/854274/7891000288801_01.jpg?v=639122872805630000",
           "url": "https://www.carrefour.com.ar/nesfit-cereal-sin-azucar-220-grs-690360/p",
+          "query": "azucar"
+        },
+        {
+          "store_id": "masonline",
+          "store_name": "ChangoMás",
+          "category": "supermercados",
+          "name": "Cereal Nesfit® Sin Azúcar 200 G",
+          "brand": "Nestle Fitness",
+          "ean": "7891000288801",
+          "price": 3323.4,
+          "list_price": 5539.0,
+          "max_no_interest_installments": 4,
+          "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/274759/0789100028880-02-15991.jpg?v=639136081529370000",
+          "url": "https://www.masonline.com.ar/cereal-matinal-nestle-sin-azucar-nesfit-220g-2/p",
           "query": "azucar"
         }
       ],
@@ -30244,61 +30434,6 @@
       ]
     },
     {
-      "id": "electro::norm::bgh aire acondicionado split inverter",
-      "name": "Aire Acondicionado Split Inverter BGH BSI65WCGT – 6500W / 5590F Frío/Calor",
-      "brand": "BGH",
-      "category": "electro",
-      "ean": "",
-      "image": "https://castillo.vteximg.com.br/arquivos/ids/157400/47141.jpg?v=638398864622130000",
-      "query": "aire acondicionado",
-      "best_price": 1999999.0,
-      "list_max": 2352940.0,
-      "highest_price": 1999999.0,
-      "spread_ars": 0,
-      "discount_pct": 15,
-      "unit_price": null,
-      "unit_label": "",
-      "pickup_smt": true,
-      "is_canasta": false,
-      "store_count": 1,
-      "offers": [
-        {
-          "store_id": "castillo",
-          "store_name": "Castillo",
-          "category": "electro",
-          "name": "Aire Acondicionado Split Inverter BGH BSI65WCGT – 6500W / 5590F Frío/Calor",
-          "brand": "BGH",
-          "ean": "",
-          "price": 1999999.0,
-          "list_price": 2352940.0,
-          "max_no_interest_installments": 18,
-          "image": "https://castillo.vteximg.com.br/arquivos/ids/157400/47141.jpg?v=638398864622130000",
-          "url": "https://www.castillo.com.ar/aire-acondicionado-split-bgh-6500w-inverter-friocalor/p",
-          "query": "aire acondicionado"
-        }
-      ],
-      "alternatives": [
-        {
-          "id": "electro::norm::lg aire acondicionado dualcool frio",
-          "name": "LG Aire Acondicionado DUALCOOL Frío/Calor 6448 W│S3-W24121DA│Inverter│70% de ahorro│ ThinQ WIFI",
-          "price": 1899999.0,
-          "unit_price": null,
-          "unit_label": "",
-          "store_name": "Castillo",
-          "url": "https://www.castillo.com.ar/aire-split-inverter-lg-s3-w181l1da-dual-cool-4536fr-5275w-fc/p"
-        },
-        {
-          "id": "electro::norm::lg aire acondicionado dualcool 5275",
-          "name": "LG Aire Acondicionado Dualcool 5275 W │ S4-W18Kl31A │ Dual Inverter │ 70% De Ahorro │ Thinq Wifi",
-          "price": 1799999.0,
-          "unit_price": null,
-          "unit_label": "",
-          "store_name": "Castillo",
-          "url": "https://www.castillo.com.ar/lg-aire-acondicionado-dualcool-5275-w-│-s4-w18kl31a-│-dual-inverter-│-70--de-ahorro-│-thinq-wifi/p"
-        }
-      ]
-    },
-    {
       "id": "electro::norm::noblex smart tv led dv75x8580",
       "name": "Smart TV LED Noblex  DV75X8580 |75″ 4K UHD",
       "brand": "Noblex",
@@ -30350,6 +30485,61 @@
           "unit_label": "",
           "store_name": "Castillo",
           "url": "https://www.castillo.com.ar/tv-ultra-4k-samsung-75-75du7000-smart-uhd-4k-1/p"
+        }
+      ]
+    },
+    {
+      "id": "electro::norm::bgh aire acondicionado split inverter",
+      "name": "Aire Acondicionado Split Inverter BGH BSI65WCGT – 6500W / 5590F Frío/Calor",
+      "brand": "BGH",
+      "category": "electro",
+      "ean": "",
+      "image": "https://castillo.vteximg.com.br/arquivos/ids/157400/47141.jpg?v=638398864622130000",
+      "query": "aire acondicionado",
+      "best_price": 1999999.0,
+      "list_max": 2352940.0,
+      "highest_price": 1999999.0,
+      "spread_ars": 0,
+      "discount_pct": 15,
+      "unit_price": null,
+      "unit_label": "",
+      "pickup_smt": true,
+      "is_canasta": false,
+      "store_count": 1,
+      "offers": [
+        {
+          "store_id": "castillo",
+          "store_name": "Castillo",
+          "category": "electro",
+          "name": "Aire Acondicionado Split Inverter BGH BSI65WCGT – 6500W / 5590F Frío/Calor",
+          "brand": "BGH",
+          "ean": "",
+          "price": 1999999.0,
+          "list_price": 2352940.0,
+          "max_no_interest_installments": 18,
+          "image": "https://castillo.vteximg.com.br/arquivos/ids/157400/47141.jpg?v=638398864622130000",
+          "url": "https://www.castillo.com.ar/aire-acondicionado-split-bgh-6500w-inverter-friocalor/p",
+          "query": "aire acondicionado"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "electro::norm::lg aire acondicionado dualcool frio",
+          "name": "LG Aire Acondicionado DUALCOOL Frío/Calor 6448 W│S3-W24121DA│Inverter│70% de ahorro│ ThinQ WIFI",
+          "price": 1899999.0,
+          "unit_price": null,
+          "unit_label": "",
+          "store_name": "Castillo",
+          "url": "https://www.castillo.com.ar/aire-split-inverter-lg-s3-w181l1da-dual-cool-4536fr-5275w-fc/p"
+        },
+        {
+          "id": "electro::norm::lg aire acondicionado dualcool 5275",
+          "name": "LG Aire Acondicionado Dualcool 5275 W │ S4-W18Kl31A │ Dual Inverter │ 70% De Ahorro │ Thinq Wifi",
+          "price": 1799999.0,
+          "unit_price": null,
+          "unit_label": "",
+          "store_name": "Castillo",
+          "url": "https://www.castillo.com.ar/lg-aire-acondicionado-dualcool-5275-w-│-s4-w18kl31a-│-dual-inverter-│-70--de-ahorro-│-thinq-wifi/p"
         }
       ]
     },
@@ -40677,61 +40867,6 @@
       ]
     },
     {
-      "id": "supermercados::ean::7791813421054",
-      "name": "Gaseosa Pepsi Black Botella 1,5 Lt.",
-      "brand": "Pepsi",
-      "category": "supermercados",
-      "ean": "7791813421054",
-      "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/273655/front-view-30011.jpg?v=638121693797730000",
-      "query": "pepsi",
-      "best_price": 3999.0,
-      "list_max": 3999.0,
-      "highest_price": 3999.0,
-      "spread_ars": 0,
-      "discount_pct": 0,
-      "unit_price": 2666.0,
-      "unit_label": "L",
-      "pickup_smt": true,
-      "is_canasta": false,
-      "store_count": 1,
-      "offers": [
-        {
-          "store_id": "masonline",
-          "store_name": "ChangoMás",
-          "category": "supermercados",
-          "name": "Gaseosa Pepsi Black Botella 1,5 Lt.",
-          "brand": "Pepsi",
-          "ean": "7791813421054",
-          "price": 3999.0,
-          "list_price": 3999.0,
-          "max_no_interest_installments": 4,
-          "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/273655/front-view-30011.jpg?v=638121693797730000",
-          "url": "https://www.masonline.com.ar/gaseosa-cola-black-pepsi-1-5-lt-2/p",
-          "query": "pepsi"
-        }
-      ],
-      "alternatives": [
-        {
-          "id": "supermercados::norm::pepsi gaseosa mirinda 7up 25l",
-          "name": "Gaseosa Pepsi / Mirinda / 7Up 2.25 lt",
-          "price": 2099.0,
-          "unit_price": 932.89,
-          "unit_label": "L",
-          "store_name": "Autoservicio Capo",
-          "url": "https://autoserviciocapo.com.ar/ofertas/"
-        },
-        {
-          "id": "supermercados::ean::7790895012440",
-          "name": "Gaseosa cola Coca Cola sabor liviano 1,75 lts",
-          "price": 5650.0,
-          "unit_price": 3228.57,
-          "unit_label": "L",
-          "store_name": "Carrefour",
-          "url": "https://www.carrefour.com.ar/gaseosa-cola-coca-cola-sabor-liviano-175-lts-636690/p"
-        }
-      ]
-    },
-    {
       "id": "supermercados::ean::7791822676292",
       "name": "Jarro De Café Rigolleau 280 Ml",
       "brand": "Rigolleau",
@@ -40783,6 +40918,61 @@
           "unit_label": "kg",
           "store_name": "Autoservicio Capo",
           "url": "https://autoserviciocapo.com.ar/ofertas/"
+        }
+      ]
+    },
+    {
+      "id": "supermercados::ean::7791813421054",
+      "name": "Gaseosa Pepsi Black Botella 1,5 Lt.",
+      "brand": "Pepsi",
+      "category": "supermercados",
+      "ean": "7791813421054",
+      "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/273655/front-view-30011.jpg?v=638121693797730000",
+      "query": "pepsi",
+      "best_price": 3999.0,
+      "list_max": 3999.0,
+      "highest_price": 3999.0,
+      "spread_ars": 0,
+      "discount_pct": 0,
+      "unit_price": 2666.0,
+      "unit_label": "L",
+      "pickup_smt": true,
+      "is_canasta": false,
+      "store_count": 1,
+      "offers": [
+        {
+          "store_id": "masonline",
+          "store_name": "ChangoMás",
+          "category": "supermercados",
+          "name": "Gaseosa Pepsi Black Botella 1,5 Lt.",
+          "brand": "Pepsi",
+          "ean": "7791813421054",
+          "price": 3999.0,
+          "list_price": 3999.0,
+          "max_no_interest_installments": 4,
+          "image": "https://masonlineprod.vteximg.com.br/arquivos/ids/273655/front-view-30011.jpg?v=638121693797730000",
+          "url": "https://www.masonline.com.ar/gaseosa-cola-black-pepsi-1-5-lt-2/p",
+          "query": "pepsi"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "supermercados::norm::pepsi gaseosa mirinda 7up 25l",
+          "name": "Gaseosa Pepsi / Mirinda / 7Up 2.25 lt",
+          "price": 2099.0,
+          "unit_price": 932.89,
+          "unit_label": "L",
+          "store_name": "Autoservicio Capo",
+          "url": "https://autoserviciocapo.com.ar/ofertas/"
+        },
+        {
+          "id": "supermercados::ean::7790895012440",
+          "name": "Gaseosa cola Coca Cola sabor liviano 1,75 lts",
+          "price": 5650.0,
+          "unit_price": 3228.57,
+          "unit_label": "L",
+          "store_name": "Carrefour",
+          "url": "https://www.carrefour.com.ar/gaseosa-cola-coca-cola-sabor-liviano-175-lts-636690/p"
         }
       ]
     },
@@ -41335,7 +41525,7 @@
         },
         {
           "id": "supermercados::ean::7792180137937",
-          "name": "Aceite De Girasol 900 Ml Pureza",
+          "name": "Aceite de girasol Pureza 900 cc",
           "price": 4779.0,
           "unit_price": 5310.0,
           "unit_label": "L",
@@ -41536,7 +41726,7 @@
         },
         {
           "id": "supermercados::ean::7792180137937",
-          "name": "Aceite De Girasol 900 Ml Pureza",
+          "name": "Aceite de girasol Pureza 900 cc",
           "price": 4779.0,
           "unit_price": 5310.0,
           "unit_label": "L",

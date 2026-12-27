@@ -692,6 +692,58 @@ select {
 }
 
 /* Utility Grid (Nafta, Comida, Viajes, Cumpleaños, Ocio) */
+.fuel-panel {
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.fuel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.fuel-card h3 {
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fuel-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fuel-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.fuel-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fuel-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--success);
+  white-space: nowrap;
+}
+
 .utility-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
