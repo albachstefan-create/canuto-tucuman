@@ -196,10 +196,161 @@ function renderDealCard(p) {
           <button class="btn-cart-mini ${inCart ? "in-cart" : ""}" data-cart-toggle="${escapeHtml(p.id)}" type="button">
             ${inCart ? "En changuito" : "+ Changuito"}
           </button>
+          <button class="btn-cart-mini" data-story-png="${escapeHtml(p.id)}" type="button" title="Descargar imagen 1080×1920 para WhatsApp Status / Instagram">
+            Story
+          </button>
         </div>
       </div>
     </article>
   `;
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const words = String(text || "").split(/\s+/);
+  let line = "";
+  let lines = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? `${line} ${words[i]}` : words[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, y);
+      y += lineHeight;
+      lines++;
+      line = words[i];
+      if (lines >= maxLines - 1) {
+        while (i + 1 < words.length && ctx.measureText(`${line} ${words[i + 1]}...`).width <= maxWidth) {
+          i++;
+          line = `${line} ${words[i]}`;
+        }
+        ctx.fillText(i < words.length - 1 ? `${line}...` : line, x, y);
+        return y + lineHeight;
+      }
+    } else {
+      line = test;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, y);
+    y += lineHeight;
+  }
+  return y;
+}
+
+function loadImgSafe(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function generateStoryPng(p) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#0D1321";
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  const logoImg = await loadImgSafe("logo-canuto.jpg");
+  if (logoImg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(96, 110, 112, 112, 24);
+    ctx.clip();
+    ctx.drawImage(logoImg, 84, 98, 136, 136);
+    ctx.restore();
+  }
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 52px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.fillText("Canuto", 236, 162);
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "500 30px Inter, sans-serif";
+  ctx.fillText("San Miguel de Tucumán", 236, 206);
+
+  ctx.fillStyle = "#38BDF8";
+  ctx.beginPath();
+  ctx.roundRect(96, 280, 310, 56, 28);
+  ctx.fill();
+  ctx.fillStyle = "#0D1321";
+  ctx.font = "700 26px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.fillText("OFERTA DEL DÍA", 136, 318);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.beginPath();
+  ctx.roundRect(80, 380, 920, 1220, 36);
+  ctx.fill();
+
+  const prodImg = await loadImgSafe(p.image);
+  if (prodImg) {
+    const scale = Math.min(720 / prodImg.width, 460 / prodImg.height);
+    const w = prodImg.width * scale;
+    const h = prodImg.height * scale;
+    ctx.drawImage(prodImg, 540 - w / 2, 440 + (460 - h) / 2, w, h);
+  } else {
+    ctx.fillStyle = "#F1F5F9";
+    ctx.beginPath();
+    ctx.roundRect(140, 460, 800, 400, 24);
+    ctx.fill();
+    ctx.fillStyle = "#0D1321";
+    ctx.font = "700 44px 'Plus Jakarta Sans', Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(p.offers[0].store_name, 540, 675);
+    ctx.textAlign = "left";
+  }
+
+  ctx.fillStyle = "#0284C7";
+  ctx.font = "700 32px Inter, sans-serif";
+  ctx.fillText(p.offers[0].store_name.toUpperCase(), 140, 980);
+
+  ctx.fillStyle = "#0D1321";
+  ctx.font = "700 48px 'Plus Jakarta Sans', Inter, sans-serif";
+  const nextY = wrapCanvasText(ctx, p.name, 140, 1055, 800, 62, 3);
+
+  const effectiveBest = applyPromo(p.best_price);
+  ctx.fillStyle = "#0D1321";
+  ctx.font = "700 96px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.fillText(formatARS(effectiveBest), 140, Math.max(nextY + 90, 1320));
+
+  const priceY = Math.max(nextY + 150, 1385);
+  if (p.list_max && p.list_max > p.best_price) {
+    ctx.fillStyle = "#64748B";
+    ctx.font = "500 40px Inter, sans-serif";
+    ctx.fillText(`Antes ${formatARS(p.list_max)}`, 140, priceY);
+  }
+
+  const saveLabel = p.spread_ars > 0
+    ? `AHORRÁS ${formatARS(p.spread_ars)} VS. OTRA TIENDA`
+    : p.discount_pct > 0
+    ? `${p.discount_pct}% OFF HOY`
+    : "PRECIO DESTACADO EN TUCUMÁN";
+
+  ctx.fillStyle = "#ECFDF5";
+  ctx.beginPath();
+  ctx.roundRect(140, priceY + 45, 760, 74, 18);
+  ctx.fill();
+  ctx.fillStyle = "#047857";
+  ctx.font = "700 32px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.fillText(saveLabel, 172, priceY + 93);
+
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "500 30px Inter, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("Compará precios todos los días en Canuto Tucumán", 540, 1730);
+  ctx.fillStyle = "#38BDF8";
+  ctx.font = "700 32px Inter, sans-serif";
+  ctx.fillText("albachstefan-create.github.io/canuto-tucuman", 540, 1785);
+  ctx.textAlign = "left";
+
+  const link = document.createElement("a");
+  link.download = "canuto-oferta-1080x1920.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  showToast("Story 1080×1920 descargada para WhatsApp / Instagram");
 }
 
 function getFilteredProducts() {
@@ -576,6 +727,14 @@ function bindEvents() {
     if (e.target.id === "loadMoreBtn") {
       state.pageLimit += 24;
       renderProducts();
+      return;
+    }
+
+    const storyPngBtn = e.target.closest("[data-story-png]");
+    if (storyPngBtn) {
+      const id = storyPngBtn.dataset.storyPng;
+      const prod = state.catalog.products.find((x) => x.id === id);
+      if (prod) generateStoryPng(prod);
     }
   });
 }
