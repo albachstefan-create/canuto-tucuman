@@ -150,6 +150,46 @@
       "url": "https://meli.la/2xUmwgG",
       "image": "",
       "query": "aire acondicionado"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Ventilador de Pared y Piso Liliana VTF16P Turbo 5 Palas (Retiro SMT)",
+      "brand": "Liliana",
+      "price": 101139,
+      "url": "https://meli.la/2uhtPae",
+      "image": "",
+      "query": "ventilador"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Heladera Philco Top Mount No Frost Inverter 324L PHNT324BDI (Retiro SMT)",
+      "brand": "Philco",
+      "price": 963833,
+      "url": "https://meli.la/1SL1muu",
+      "image": "",
+      "query": "heladera"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Celular Samsung Galaxy A07 Negro 128GB (Retiro SMT)",
+      "brand": "Samsung",
+      "price": 478115,
+      "url": "https://meli.la/2LYLZbk",
+      "image": "",
+      "query": "celular"
+    },
+    {
+      "store_id": "mercadolibre_tucuman",
+      "category": "electro",
+      "name": "Pava Eléctrica Codini Termostato Acero Inoxidable 1.8L (Retiro SMT)",
+      "brand": "Codini",
+      "price": 36512,
+      "url": "https://meli.la/24EBPEu",
+      "image": "",
+      "query": "pava electrica"
     }
   ]
 }
