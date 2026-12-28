@@ -87,6 +87,8 @@ const STORE_META = {
   sportline: { abbr: "SPL", bg: "#0f172a", ship: 6500, freeMin: 150000, pickupFree: true },
   arredo: { abbr: "ARR", bg: "#0d9488", ship: 5900, freeMin: 120000, pickupFree: true },
   epic_ar: { abbr: "EPC", bg: "#111827", ship: 0, freeMin: 0, pickupFree: false },
+  steam_ar: { abbr: "STM", bg: "#1b2838", ship: 0, freeMin: 0, pickupFree: false },
+  gog_ar: { abbr: "GOG", bg: "#6d28d9", ship: 0, freeMin: 0, pickupFree: false },
 };
 
 const STORIES = [
@@ -126,7 +128,7 @@ const UTILITIES = [
   { tag: "Cines en SMT", title: "Cines Atlas y Cinemacenter 2x1", desc: "Entradas 2x1 en Vía 24, Monteagudo y Yerba Buena con tarjetas bancarias, Personal Pay y Club Bonus.", url: "https://www.cineatlasweb.com.ar" },
   { tag: "Viajes desde TUC", title: "Vuelos baratos desde Tucumán", desc: "Compará promos y cuotas de Flybondi, JetSMART y Aerolíneas Argentinas saliendo desde Benjamín Matienzo.", url: "https://www.turismocity.com.ar/vuelos-desde-TUC" },
   { tag: "Cumpleaños", title: "Beneficios gratis en tu cumpleaños en SMT", desc: "Café Martínez, Havanna, Cines Atlas y Farmacity en San Miguel de Tucumán presentando DNI.", url: "guias/cumpleanos-gratis-tucuman.html" },
-  { tag: "Ocio y Gaming", title: "Juegos gratis de la semana (Epic Games)", desc: "Reclamá los títulos gratuitos semanales para PC en Argentina antes de que venzan.", url: "https://store.epicgames.com/es-ES/free-games" },
+  { tag: "Ocio y Gaming", title: "Epic Games, Steam AR y GOG", desc: "Juegos gratis semanales en Epic y GOG + ofertas destacadas de Steam Argentina en el sector Ocio.", url: "#ofertas" },
 ];
 
 const CALENDAR_DAYS = [

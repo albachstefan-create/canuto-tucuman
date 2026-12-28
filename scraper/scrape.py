@@ -224,6 +224,20 @@ STORES = {
         "local_note": "Juegos gratis semanales para PC (Argentina)",
         "category": "ocio",
     },
+    "steam_ar": {
+        "name": "Steam Argentina",
+        "type": "steam",
+        "base_url": "https://store.steampowered.com/?cc=AR&l=spanish",
+        "local_note": "Ofertas destacadas en Steam AR (convertido a ARS)",
+        "category": "ocio",
+    },
+    "gog_ar": {
+        "name": "GOG",
+        "type": "gog",
+        "base_url": "https://www.gog.com/en/games?priceRange=0,0&discounted=true",
+        "local_note": "Juegos gratis DRM-free para PC",
+        "category": "ocio",
+    },
 }
 
 CATEGORY_QUERIES = {
@@ -782,6 +796,95 @@ def update_price_history(catalog: list):
     HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
 
 
+def get_dolar_tarjeta_rate() -> float:
+    try:
+        data = fetch_json("https://dolarapi.com/v1/dolares/tarjeta", timeout=6)
+        rate = float(data.get("venta") or 0)
+        if rate > 100:
+            return rate
+    except Exception:
+        pass
+    return 1550.0
+
+
+def scrape_steam_specials() -> list:
+    url = "https://store.steampowered.com/api/featuredcategories?cc=AR&l=spanish"
+    try:
+        data = fetch_json(url)
+    except Exception:
+        return []
+
+    rate = get_dolar_tarjeta_rate()
+    results = []
+    seen = set()
+    for el in data.get("specials", {}).get("items", []):
+        app_id = el.get("id")
+        title = (el.get("name") or "").strip()
+        if not app_id or not title or app_id in seen:
+            continue
+        seen.add(app_id)
+        disc = int(el.get("discount_percent") or 0)
+        final_usd = float(el.get("final_price") or 0) / 100.0
+        orig_usd = float(el.get("original_price") or 0) / 100.0
+        if disc <= 0 or orig_usd <= 0:
+            continue
+        price_ars = round(final_usd * rate, 2)
+        list_ars = round(orig_usd * rate, 2)
+        label = f"{title} (USD {final_usd:.2f} · Steam)" if final_usd > 0 else f"{title} (Gratis en Steam)"
+        results.append({
+            "store_id": "steam_ar",
+            "store_name": "Steam Argentina",
+            "category": "ocio",
+            "name": label,
+            "brand": "Steam",
+            "ean": "",
+            "price": price_ars,
+            "list_price": max(list_ars, price_ars),
+            "max_no_interest_installments": 1,
+            "image": el.get("header_image") or "",
+            "url": f"https://store.steampowered.com/app/{app_id}/",
+            "query": "ocio",
+            "is_free": final_usd == 0,
+        })
+        if len(results) >= 12:
+            break
+    return results
+
+
+def scrape_gog_freebies() -> list:
+    url = "https://catalog.gog.com/v1/catalog?limit=12&price=between:0,0&productType=in:game&order=desc:trending"
+    try:
+        data = fetch_json(url)
+    except Exception:
+        return []
+
+    results = []
+    for el in data.get("products", []):
+        title = (el.get("title") or "").strip()
+        if not title or "demo" in title.lower():
+            continue
+        slug = el.get("slug") or ""
+        link = f"https://www.gog.com/en/game/{slug}" if slug else "https://www.gog.com/en/games?priceRange=0,0"
+        results.append({
+            "store_id": "gog_ar",
+            "store_name": "GOG",
+            "category": "ocio",
+            "name": f"{title} (Gratis en GOG)",
+            "brand": "GOG",
+            "ean": "",
+            "price": 0.0,
+            "list_price": 0.0,
+            "max_no_interest_installments": 1,
+            "image": el.get("coverHorizontal") or "",
+            "url": link,
+            "query": "ocio",
+            "is_free": True,
+        })
+        if len(results) >= 6:
+            break
+    return results
+
+
 def main():
     tasks = []
     panales_stores = ("carrefour", "vea", "jumbo", "masonline", "portal_express", "farmaciasdelpueblo", "farmacity")
@@ -795,7 +898,7 @@ def main():
             for q in CATEGORY_QUERIES["panales"]:
                 tasks.append((store_id, store, q, "panales"))
 
-    all_offers = load_flyer_offers() + scrape_epic_freebies()
+    all_offers = load_flyer_offers() + scrape_epic_freebies() + scrape_steam_specials() + scrape_gog_freebies()
     with ThreadPoolExecutor(max_workers=10) as pool:
         futures = {}
         for store_id, store, q, cat in tasks:
