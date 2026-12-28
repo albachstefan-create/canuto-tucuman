@@ -171,7 +171,10 @@ STORES = {
 }
 
 CATEGORY_QUERIES = {
-    "electro": ["heladera", "aire acondicionado", "lavarropas", "smart tv", "cafetera", "galaxy"],
+    "electro": [
+        "heladera", "aire acondicionado", "lavarropas", "smart tv", "cafetera", "galaxy",
+        "ventilador", "pava electrica", "freidora de aire", "xiaomi", "auriculares bluetooth", "starlink",
+    ],
     "supermercados": [
         "yerba playadito", "aceite girasol", "leche entera", "arroz", "cafe",
         "azucar", "harina", "don vicente", "magistral", "jabon ala", "pepsi", "corona",
@@ -179,7 +182,10 @@ CATEGORY_QUERIES = {
     ],
     "panales": ["panales", "pampers", "huggies", "babysec", "toallitas humedas"],
     "construccion": ["cemento", "pintura latex", "taladro", "amoladora", "ceramico"],
-    "farmacias": ["protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo"],
+    "farmacias": [
+        "protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo",
+        "serum", "oleo capilar", "citrato de magnesio", "whey protein", "creatina",
+    ],
 }
 
 SMT_PICKUP_STORES = {

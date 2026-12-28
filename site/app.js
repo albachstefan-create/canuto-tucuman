@@ -625,9 +625,17 @@ function renderSamsungSection() {
   const grid = document.getElementById("samsungGrid");
   const mlLocal = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "mercadolibre_tucuman"));
   const mlNac = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "mercadolibre_nacional" || o.store_id === "samsung_ar"));
+  const matchTerms = (p, terms) => {
+    const txt = `${p.name} ${p.query || ""}`.toLowerCase();
+    return terms.some((t) => txt.includes(t));
+  };
   let items = [];
   if (state.mlTab === "smt") items = mlLocal;
   else if (state.mlTab === "nacional") items = mlNac;
+  else if (state.mlTab === "clima") items = state.catalog.products.filter((p) => matchTerms(p, ["aire acondicionado", "ventilador", "freidora", "pava"]));
+  else if (state.mlTab === "celus") items = state.catalog.products.filter((p) => matchTerms(p, ["galaxy", "xiaomi", "auricular", "starlink", "celular"]));
+  else if (state.mlTab === "skincare") items = state.catalog.products.filter((p) => matchTerms(p, ["protector solar", "serum", "sérum", "oleo", "óleo", "roche", "eucerin"]));
+  else if (state.mlTab === "fitness") items = state.catalog.products.filter((p) => matchTerms(p, ["magnesio", "whey", "creatina", "proteina", "proteína"]));
   else items = [...mlLocal, ...mlNac];
   grid.innerHTML = items.length
     ? items.slice(0, 6).map(renderDealCard).join("")
