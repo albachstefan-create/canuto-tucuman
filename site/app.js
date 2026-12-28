@@ -313,10 +313,15 @@ function renderDealCard(p) {
        </div>`
     : "";
 
+  const bestMeta = STORE_META[bestOffer.store_id] || { abbr: bestOffer.store_name.slice(0, 3).toUpperCase(), bg: "#334155" };
+  const thumbHtml = p.image
+    ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="deal-thumb-fallback" style="display:none"><span class="store-chip-logo" style="background:${bestMeta.bg}">${escapeHtml(bestMeta.abbr)}</span><span>${escapeHtml(bestOffer.store_name)}</span></div>`
+    : `<div class="deal-thumb-fallback"><span class="store-chip-logo" style="background:${bestMeta.bg}">${escapeHtml(bestMeta.abbr)}</span><span>${escapeHtml(bestOffer.store_name)}</span></div>`;
+
   return `
     <article class="deal-card">
       <div class="deal-thumb">
-        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+        ${thumbHtml}
       </div>
       <div class="deal-body">
         <div class="deal-meta">
