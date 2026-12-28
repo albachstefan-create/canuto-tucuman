@@ -66,6 +66,7 @@ const STORE_META = {
   fravega: { abbr: "FRV", bg: "#6d28d9", ship: 7500, freeMin: 200000, pickupFree: true },
   samsung_ar: { abbr: "SAM", bg: "#0d1321", ship: 0, freeMin: 0, pickupFree: false },
   mercadolibre_tucuman: { abbr: "ML", bg: "#ca8a04", ship: 0, freeMin: 0, pickupFree: true },
+  mercadolibre_nacional: { abbr: "ML+", bg: "#0284c7", ship: 0, freeMin: 0, pickupFree: false },
   easy: { abbr: "ESY", bg: "#b91c1c", ship: 7900, freeMin: 180000, pickupFree: true },
   giacosaycia: { abbr: "GIA", bg: "#334155", ship: 5000, freeMin: 120000, pickupFree: true },
   farmaciasdelpueblo: { abbr: "FDP", bg: "#047857", ship: 2800, freeMin: 40000, pickupFree: true },
@@ -148,6 +149,8 @@ const state = {
   search: "",
   onlyCompared: false,
   onlySmtPickup: false,
+  onlyFreeShip: false,
+  mlTab: "all",
   onlyCanasta: false,
   onlyRealDeals: false,
   cartPickupOnly: false,
@@ -288,9 +291,12 @@ function renderDealCard(p) {
   const unitLine = p.unit_price && p.unit_label
     ? `<span class="deal-unit">(${formatARS(applyPromo(p.unit_price))} / ${p.unit_label})</span>`
     : "";
+  const isFreeNacional = p.free_shipping || best.store_id === "mercadolibre_nacional" || best.store_id === "samsung_ar";
   const pickupLine = p.pickup_smt
-    ? `<p class="deal-pickup is-smt">Puesto en Tucumán · Retiro en SMT</p>`
-    : `<p class="deal-pickup">Envío a Tucumán / Digital</p>`;
+    ? `<p class="deal-pickup is-smt">Retiro en SMT (sin envío)</p>`
+    : isFreeNacional
+      ? `<p class="deal-pickup is-smt">Envío gratis a Tucumán (nacional)</p>`
+      : `<p class="deal-pickup">Envío a Tucumán / Digital</p>`;
 
   const trendBadge = p.price_trend === "min_14d"
     ? `<span class="deal-save">Mínimo 14 días</span>`
@@ -498,6 +504,7 @@ function getFilteredProducts() {
     if (state.category !== "all" && p.category !== state.category) return false;
     if (state.onlyCompared && p.store_count < 2) return false;
     if (state.onlySmtPickup && !p.pickup_smt) return false;
+    if (state.onlyFreeShip && !p.free_shipping && !p.offers.some((o) => o.store_id === "mercadolibre_nacional" || o.store_id === "samsung_ar")) return false;
     if (state.onlyCanasta && !p.is_canasta) return false;
     if (state.onlyRealDeals && p.price_trend !== "min_14d" && p.spread_ars <= 0) return false;
     if (state.storeFilter !== "all" && !p.offers.some((o) => o.store_id === state.storeFilter)) return false;
@@ -612,8 +619,14 @@ function renderCanastaSection() {
 function renderSamsungSection() {
   const grid = document.getElementById("samsungGrid");
   const mlLocal = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "mercadolibre_tucuman"));
-  const samsung = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "samsung_ar")).slice(0, 3);
-  grid.innerHTML = [...mlLocal, ...samsung].slice(0, 6).map(renderDealCard).join("");
+  const mlNac = state.catalog.products.filter((p) => p.offers.some((o) => o.store_id === "mercadolibre_nacional" || o.store_id === "samsung_ar"));
+  let items = [];
+  if (state.mlTab === "smt") items = mlLocal;
+  else if (state.mlTab === "nacional") items = mlNac;
+  else items = [...mlLocal, ...mlNac];
+  grid.innerHTML = items.length
+    ? items.slice(0, 6).map(renderDealCard).join("")
+    : `<div class="empty-state">No hay ofertas en esta modalidad por el momento.</div>`;
 }
 
 function renderCoupons() {
@@ -986,6 +999,20 @@ function bindEvents() {
     state.onlySmtPickup = e.target.checked;
     state.pageLimit = 24;
     renderProducts();
+  });
+
+  document.getElementById("onlyFreeShip")?.addEventListener("change", (e) => {
+    state.onlyFreeShip = e.target.checked;
+    state.pageLimit = 24;
+    renderProducts();
+  });
+
+  document.querySelectorAll("[data-ml-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.mlTab = btn.dataset.mlTab;
+      document.querySelectorAll("[data-ml-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderSamsungSection();
+    });
   });
 
   document.getElementById("onlyCanasta").addEventListener("change", (e) => {

@@ -148,10 +148,17 @@ STORES = {
         "category": "electro",
     },
     "mercadolibre_tucuman": {
-        "name": "Mercado Libre (Retiro Tucumán)",
+        "name": "Mercado Libre (Retiro en SMT)",
         "type": "flyer",
         "base_url": "https://www.mercadolibre.com.ar/social/cu20261227160427618",
-        "local_note": "Vendedores en San Miguel de Tucumán · Sin costo de envío",
+        "local_note": "Vendedores en San Miguel de Tucumán · Retiro en SMT sin envío",
+        "category": "electro",
+    },
+    "mercadolibre_nacional": {
+        "name": "Mercado Libre (Envío gratis a Tucumán)",
+        "type": "flyer",
+        "base_url": "https://www.mercadolibre.com.ar/social/cu20261227160427618",
+        "local_note": "Nacional · Envío gratis a Tucumán",
         "category": "electro",
     },
     "epic_ar": {
@@ -179,6 +186,10 @@ SMT_PICKUP_STORES = {
     "maxihogar", "castillo", "fravega", "vea", "carrefour", "jumbo",
     "masonline", "portal_express", "capo", "gomezpardo", "easy",
     "giacosaycia", "farmaciasdelpueblo", "juleriaque", "mercadolibre_tucuman",
+}
+
+FREE_SHIPPING_STORES = {
+    "mercadolibre_nacional", "samsung_ar",
 }
 
 CANASTA_KEYWORDS = {
@@ -396,6 +407,7 @@ def group_products(offers: list) -> list:
         unit_price, unit_label = extract_unit_price(grp["name"], best)
         best_store_id = offers_list[0]["store_id"]
         pickup_smt = best_store_id in SMT_PICKUP_STORES
+        free_shipping = best_store_id in FREE_SHIPPING_STORES
         norm_title = strip_accents(grp["name"].lower())
         is_canasta = grp["category"] == "supermercados" and any(kw in norm_title for kw in CANASTA_KEYWORDS)
 
@@ -415,6 +427,7 @@ def group_products(offers: list) -> list:
             "unit_price": unit_price,
             "unit_label": unit_label,
             "pickup_smt": pickup_smt,
+            "free_shipping": free_shipping,
             "is_canasta": is_canasta,
             "store_count": len(offers_list),
             "offers": offers_list,

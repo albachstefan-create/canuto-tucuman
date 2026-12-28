@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <header class="topbar">
@@ -119,6 +119,10 @@
             <span>Retiro en SMT</span>
           </label>
           <label class="toggle-chip">
+            <input type="checkbox" id="onlyFreeShip" />
+            <span>Envío gratis</span>
+          </label>
+          <label class="toggle-chip">
             <input type="checkbox" id="onlyCanasta" />
             <span>Canasta básica</span>
           </label>
@@ -170,9 +174,13 @@
       <div class="section-head-row">
         <div>
           <p class="section-eyebrow">Tiendas destacadas</p>
-          <h2>Samsung Argentina y Mercado Libre</h2>
+          <h2>Mercado Libre y Samsung Argentina</h2>
         </div>
-        <a class="section-link" href="https://www.mercadolibre.com.ar/social/cu20261227160427618" target="_blank" rel="noopener noreferrer">Ver Perfil Canuto en Mercado Libre →</a>
+        <div class="day-tabs" id="mlFilterTabs" role="tablist">
+          <button class="day-tab active" data-ml-tab="all" type="button">Todos</button>
+          <button class="day-tab" data-ml-tab="smt" type="button">Retiro en SMT</button>
+          <button class="day-tab" data-ml-tab="nacional" type="button">Envío gratis a Tucumán (nacional)</button>
+        </div>
       </div>
       <div class="deal-grid" id="samsungGrid"></div>
     </section>
@@ -441,6 +449,6 @@
     </form>
   </div>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
