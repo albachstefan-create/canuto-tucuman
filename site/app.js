@@ -125,6 +125,7 @@ const COUPONS = [
   { id: "cines", pct: 0, store: "Cines Atlas / Cinemacenter", headline: "2x1 en entradas SMT", desc: "Beneficios 2x1 con Club Bonus, Macro y días de promo en Vía 24, Monteagudo y shoppings.", url: "https://www.cineatlasweb.com.ar" },
   { id: "bus_tuc", pct: 0, store: "Buses desde Tucumán", headline: "3 a 6 cuotas s/int.", desc: "Banco Macro + MODO en Plataforma 10 (3 cuotas) y Naranja X en Central de Pasajes (hasta 6 cuotas).", url: "https://www.plataforma10.com.ar/" },
   { id: "vuelos_tuc", pct: 0, store: "Vuelos desde TUC", headline: "Flybondi · JetSMART · AR", desc: "Compará salidas desde Benjamín Matienzo (TUC → AEP/EZE/COR) y promos en cuotas sin interés.", url: "https://www.turismocity.com.ar/vuelos-desde-TUC" },
+  { id: "telecom_smt", pct: 0, store: "Internet y Celular SMT", headline: "50%–80% OFF 6 meses", desc: "Fibra 300/600 Mbps y portabilidad en Claro, Personal Flow y Movistar en San Miguel de Tucumán.", url: "#telecomPanel" },
 ];
 
 const UTILITIES = [
@@ -721,6 +722,40 @@ function renderBusPanel() {
         <li><span><strong>Flybondi / JetSMART</strong> · Low-cost TUC ↔ Buenos Aires</span><a class="utility-link" href="https://www.turismocity.com.ar/vuelos-desde-TUC" target="_blank" rel="noopener noreferrer">Ver TUC →</a></li>
         <li><span><strong>Aerolíneas Argentinas</strong> · TUC ↔ AEP / COR en cuotas</span><a class="utility-link" href="https://www.aerolineas.com.ar/" target="_blank" rel="noopener noreferrer">Cuotas →</a></li>
         <li><span><strong>Alertas Flash</strong> · Promos Flybondi y JetSMART</span><a class="utility-link" href="https://flybondi.com/ar" target="_blank" rel="noopener noreferrer">Ofertas →</a></li>
+      </ul>
+    </div>
+  `;
+}
+
+function renderTelecomPanel() {
+  const panel = document.getElementById("telecomPanel");
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="fuel-card">
+      <span class="cal-badge">Fibra y Portabilidad · SMT</span>
+      <h4>Claro Tucumán (FTTH + Móvil)</h4>
+      <ul class="fuel-list">
+        <li><span><strong>Portabilidad celular</strong> · 50% a 80% OFF x 6 meses + GB extra</span><a class="utility-link" href="https://www.claro.com.ar/" target="_blank" rel="noopener noreferrer">Ver Claro →</a></li>
+        <li><span><strong>Fibra Óptica 300+ Mbps</strong> · 1° mes gratis e instalación bonificada</span><span class="fuel-price">Hasta -80%</span></li>
+        <li><span><strong>Tip</strong> · Pagando con Claro Pay sumás reintegro</span><span class="fuel-price">6 meses</span></li>
+      </ul>
+    </div>
+    <div class="fuel-card">
+      <span class="cal-badge">Fibra + Flow + Personal Pay</span>
+      <h4>Personal Flow en Tucumán</h4>
+      <ul class="fuel-list">
+        <li><span><strong>Fibra 300 / 600 Mbps</strong> · 70% a 78% OFF primeros 6 meses</span><a class="utility-link" href="https://www.personal.com.ar/" target="_blank" rel="noopener noreferrer">Ver Flow →</a></li>
+        <li><span><strong>Personal Flow Full</strong> · Rebaja fija unificando línea móvil</span><span class="fuel-price">Hasta -78%</span></li>
+        <li><span><strong>Personal Pay</strong> · Reintegros extra pagando factura</span><span class="fuel-price">+ WiFi Backup</span></li>
+      </ul>
+    </div>
+    <div class="fuel-card">
+      <span class="cal-badge">Fibra Simétrica · SMT</span>
+      <h4>Movistar Fibra y Portabilidad</h4>
+      <ul class="fuel-list">
+        <li><span><strong>Fibra simétrica 300 / 600 Mbps</strong> · 1° mes sin cargo + módem</span><a class="utility-link" href="https://www.movistar.com.ar/" target="_blank" rel="noopener noreferrer">Ver Movistar →</a></li>
+        <li><span><strong>Portabilidad móvil</strong> · Descuento 6 meses en abonos con factura</span><span class="fuel-price">Simétrica</span></li>
+        <li><span><strong>Al mes 6</strong> · Pedí retención o portá para no pagar lista</span><span class="fuel-price">Clave SMT</span></li>
       </ul>
     </div>
   `;
@@ -1385,6 +1420,7 @@ async function init() {
   renderCoupons();
   renderUtilities();
   renderBusPanel();
+  renderTelecomPanel();
   renderFlyers();
   renderShippingSection();
   renderEventsGrid();
