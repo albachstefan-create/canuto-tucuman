@@ -457,7 +457,7 @@ async function generateStoryPng(p) {
   ctx.fillText("Compará precios todos los días en Canuto Tucumán", 540, 1730);
   ctx.fillStyle = "#38BDF8";
   ctx.font = "700 32px Inter, sans-serif";
-  ctx.fillText("albachstefan-create.github.io/canuto-tucuman", 540, 1785);
+  ctx.fillText("canuto-tucuman.pages.dev", 540, 1785);
   ctx.textAlign = "left";
 
   const link = document.createElement("a");

@@ -54,7 +54,7 @@ def main():
         if gnc:
             lines.append(f"• GNC: {fmt_ars(gnc['price'])} en {gnc['brand']} ({gnc['address']})")
 
-    lines.append("\n🌐 https://albachstefan-create.github.io/canuto-tucuman/")
+    lines.append("\n🌐 https://canuto-tucuman.pages.dev/")
     text = "\n".join(lines)
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
