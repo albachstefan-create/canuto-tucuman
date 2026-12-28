@@ -89,6 +89,9 @@ const STORE_META = {
   epic_ar: { abbr: "EPC", bg: "#111827", ship: 0, freeMin: 0, pickupFree: false },
   steam_ar: { abbr: "STM", bg: "#1b2838", ship: 0, freeMin: 0, pickupFree: false },
   gog_ar: { abbr: "GOG", bg: "#6d28d9", ship: 0, freeMin: 0, pickupFree: false },
+  cuspide: { abbr: "CSP", bg: "#b91c1c", ship: 5500, freeMin: 90000, pickupFree: false },
+  sbs: { abbr: "SBS", bg: "#1d4ed8", ship: 5500, freeMin: 95000, pickupFree: false },
+  kelediciones: { abbr: "KEL", bg: "#0f766e", ship: 5900, freeMin: 100000, pickupFree: false },
 };
 
 const STORIES = [
@@ -100,6 +103,7 @@ const STORIES = [
   { id: "farmacias", label: "Farmacias", svg: `<path d="M12 5v14"/><path d="M5 12h14"/>` },
   { id: "panales", label: "Pañales", svg: `<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>` },
   { id: "utiles", label: "Útiles", search: "cuaderno", svg: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
+  { id: "libros", label: "Libros", svg: `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>` },
   { id: "construccion", label: "Corralones", svg: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>` },
   { id: "nafta", label: "Nafta", scroll: "#utilidad", svg: `<path d="M3 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M13 10h4l2 2v7a2 2 0 0 1-2 2h-1"/><path d="M6 7h4"/>` },
   { id: "comida", label: "Comida", scroll: "#utilidad", svg: `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>` },

@@ -238,6 +238,27 @@ STORES = {
         "local_note": "Juegos gratis DRM-free para PC",
         "category": "ocio",
     },
+    "cuspide": {
+        "name": "Cúspide Libros",
+        "type": "woo",
+        "base_url": "https://www.cuspide.com",
+        "local_note": "Envío a Tucumán y cuotas sin interés",
+        "category": "libros",
+    },
+    "sbs": {
+        "name": "SBS Librería",
+        "type": "vtex",
+        "base_url": "https://www.sbs.com.ar",
+        "local_note": "Textos universitarios, idiomas y best-sellers · Envío a Tucumán",
+        "category": "libros",
+    },
+    "kelediciones": {
+        "name": "Kel Ediciones",
+        "type": "vtex",
+        "base_url": "https://www.kelediciones.com",
+        "local_note": "Libros en inglés y literatura · Envío a Tucumán",
+        "category": "libros",
+    },
 }
 
 CATEGORY_QUERIES = {
@@ -262,6 +283,10 @@ CATEGORY_QUERIES = {
     ],
     "hogar": [
         "sabanas", "acolchado", "toalla", "almohada",
+    ],
+    "libros": [
+        "habitos atomicos", "harry potter", "padre rico",
+        "ingles", "python", "psicologia",
     ],
 }
 
