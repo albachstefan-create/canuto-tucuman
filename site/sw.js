@@ -1,4 +1,4 @@
-const CACHE_NAME = "canuto-v20";
+const CACHE_NAME = "canuto-v21";
 const CORE_ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./logo-canuto.jpg", "./manifest.json"];
 
 self.addEventListener("install", (event) => {

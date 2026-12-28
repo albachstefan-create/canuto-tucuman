@@ -120,6 +120,7 @@ const COUPONS = [
   { id: "pedidosya", pct: 0, store: "PedidosYa SMT", headline: "Hasta -30% en comida", desc: "Promos de almuerzo/cena y envío gratis en locales de San Miguel de Tucumán.", url: "https://www.pedidosya.com.ar" },
   { id: "cines", pct: 0, store: "Cines Atlas / Cinemacenter", headline: "2x1 en entradas SMT", desc: "Beneficios 2x1 con Club Bonus, Macro y días de promo en Vía 24, Monteagudo y shoppings.", url: "https://www.cineatlasweb.com.ar" },
   { id: "bus_tuc", pct: 0, store: "Buses desde Tucumán", headline: "3 a 6 cuotas s/int.", desc: "Banco Macro + MODO en Plataforma 10 (3 cuotas) y Naranja X en Central de Pasajes (hasta 6 cuotas).", url: "https://www.plataforma10.com.ar/" },
+  { id: "vuelos_tuc", pct: 0, store: "Vuelos desde TUC", headline: "Flybondi · JetSMART · AR", desc: "Compará salidas desde Benjamín Matienzo (TUC → AEP/EZE/COR) y promos en cuotas sin interés.", url: "https://www.turismocity.com.ar/vuelos-desde-TUC" },
 ];
 
 const UTILITIES = [
@@ -707,6 +708,15 @@ function renderBusPanel() {
         <li><span><strong>Plataforma 10 + Banco Macro / MODO</strong></span><span class="fuel-price">3 cuotas s/int.</span></li>
         <li><span><strong>Central de Pasajes + Naranja X</strong></span><span class="fuel-price">Hasta 6 cuotas</span></li>
         <li><span><strong>Comparar antes con la calculadora</strong> · Usá #calculadora-cuotas</span><a class="utility-link" href="#calculadora-cuotas">Simular →</a></li>
+      </ul>
+    </div>
+    <div class="fuel-card">
+      <span class="cal-badge">Aeropuerto TUC · Benjamín Matienzo</span>
+      <h4>Vuelos baratos desde Tucumán (TUC)</h4>
+      <ul class="fuel-list">
+        <li><span><strong>Flybondi / JetSMART</strong> · Low-cost TUC ↔ Buenos Aires</span><a class="utility-link" href="https://www.turismocity.com.ar/vuelos-desde-TUC" target="_blank" rel="noopener noreferrer">Ver TUC →</a></li>
+        <li><span><strong>Aerolíneas Argentinas</strong> · TUC ↔ AEP / COR en cuotas</span><a class="utility-link" href="https://www.aerolineas.com.ar/" target="_blank" rel="noopener noreferrer">Cuotas →</a></li>
+        <li><span><strong>Alertas Flash</strong> · Promos Flybondi y JetSMART</span><a class="utility-link" href="https://flybondi.com/ar" target="_blank" rel="noopener noreferrer">Ofertas →</a></li>
       </ul>
     </div>
   `;
