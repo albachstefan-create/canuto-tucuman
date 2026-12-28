@@ -56,6 +56,27 @@ STORES = {
         "local_note": "Sucursales en SMT y Yerba Buena",
         "category": "electro",
     },
+    "cetrogar": {
+        "name": "Cetrogar",
+        "type": "vtex",
+        "base_url": "https://www.cetrogar.com.ar",
+        "local_note": "Sucursales en Centro SMT y Av. Mate de Luna · Retiro gratis",
+        "category": "electro",
+    },
+    "naldo": {
+        "name": "Naldo",
+        "type": "vtex",
+        "base_url": "https://www.naldo.com.ar",
+        "local_note": "Sucursal en San Miguel de Tucumán · Cuotas y retiro",
+        "category": "electro",
+    },
+    "oncity": {
+        "name": "On City",
+        "type": "vtex",
+        "base_url": "https://www.oncity.com",
+        "local_note": "Ex Musimundo · Sucursales en SMT y retiro en tienda",
+        "category": "electro",
+    },
     "vea": {
         "name": "Vea",
         "type": "vtex",
@@ -189,7 +210,8 @@ CATEGORY_QUERIES = {
 }
 
 SMT_PICKUP_STORES = {
-    "maxihogar", "castillo", "fravega", "vea", "carrefour", "jumbo",
+    "maxihogar", "castillo", "fravega", "cetrogar", "naldo", "oncity",
+    "vea", "carrefour", "jumbo",
     "masonline", "portal_express", "capo", "gomezpardo", "easy",
     "giacosaycia", "farmaciasdelpueblo", "juleriaque", "mercadolibre_tucuman",
 }
@@ -242,7 +264,8 @@ def strip_accents(text: str) -> str:
 
 
 def normalize_key(name: str, brand: str = "") -> str:
-    clean = strip_accents(f"{brand} {name}".lower())
+    clean = re.sub(r"\(retiro\s+smt\)", "", name, flags=re.IGNORECASE)
+    clean = strip_accents(f"{brand} {clean}".lower())
     # Normalize common Argentine unit variations: "500 gr" -> "500g", "1 lt" -> "1l", "900 cc" -> "900ml"
     clean = re.sub(r"\b(\d+(?:[\.,]\d+)?)\s*(grs?|gramos?)\b", r"\1g", clean)
     clean = re.sub(r"\b(\d+(?:[\.,]\d+)?)\s*(lts?|litros?)\b", r"\1l", clean)
@@ -367,12 +390,36 @@ def scrape_woo(store_id: str, store: dict, query: str, category: str, limit: int
     return results
 
 
+ELECTRO_UNIT_RE = re.compile(r"^\d+(?:w|fg|l|lt|lts|gb|tb|mb|hz|v|kg|cm|mm|btu|rpm|pulg|un|u|a|mah|mp|kw)$")
+
+
+def extract_electro_model_key(name: str, brand: str = "") -> str:
+    """Extract brand + model code (e.g. philco::phin73hc2an) for cross-store electro matching."""
+    clean = strip_accents(re.sub(r"\(retiro\s+smt\)", "", name, flags=re.IGNORECASE).lower())
+    clean = re.sub(r"[^a-z0-9\s]", " ", clean)
+    brand_tok = strip_accents((brand or "").lower()).split()
+    brand_slug = brand_tok[0] if brand_tok else ""
+    candidates = []
+    for tok in clean.split():
+        if len(tok) < 4 or ELECTRO_UNIT_RE.match(tok):
+            continue
+        if any(c.isalpha() for c in tok) and any(c.isdigit() for c in tok):
+            candidates.append(tok)
+    if not candidates:
+        return ""
+    model = max(candidates, key=len)
+    return f"{brand_slug}::{model}" if brand_slug else model
+
+
 def group_products(offers: list) -> list:
-    """Group identical/comparable offers across stores by EAN first, then normalized title."""
+    """Group identical/comparable offers across stores by electro model, EAN, then normalized title."""
     groups = {}
 
     for offer in offers:
-        if offer["ean"]:
+        model_key = extract_electro_model_key(offer["name"], offer["brand"]) if offer["category"] == "electro" else ""
+        if model_key:
+            key = f"{offer['category']}::model::{model_key}"
+        elif offer["ean"]:
             key = f"{offer['category']}::ean::{offer['ean']}"
         else:
             key = f"{offer['category']}::norm::{normalize_key(offer['name'], offer['brand'])}"
