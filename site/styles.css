@@ -43,6 +43,34 @@
   background: rgba(17, 24, 39, 0.94);
 }
 
+[data-theme="dark"] .wa-bar {
+  background: #0f172a;
+  color: #cbd5e1;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .cart-btn,
+[data-theme="dark"] .fab-tip,
+[data-theme="dark"] .story-item.active .story-circle,
+[data-theme="dark"] .day-tab.active,
+[data-theme="dark"] .pay-chip.active {
+  background: #38bdf8;
+  color: #090e1a;
+  border-color: #38bdf8;
+}
+
+[data-theme="dark"] .cart-badge {
+  background: #090e1a;
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .btn-offer:hover,
+[data-theme="dark"] .coupon-btn:hover {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #090e1a;
+}
+
 * {
   box-sizing: border-box;
 }
