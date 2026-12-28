@@ -1054,7 +1054,9 @@ function bindEvents() {
       },
       () => {
         state.userGeo = ZONES_SMT.centro;
-        document.getElementById("zoneSelect").value = "centro";
+        const zoneEl = document.getElementById("zoneSelect");
+        zoneEl.value = "centro";
+        syncSelectWrap(zoneEl);
         localStorage.setItem(GEO_KEY, JSON.stringify(state.userGeo));
         renderProducts();
         renderShippingSection();
@@ -1250,6 +1252,20 @@ function bindEvents() {
   });
 }
 
+function syncSelectWrap(selectEl) {
+  const label = selectEl?.closest(".select-wrap")?.querySelector(".select-label");
+  if (!label) return;
+  const opt = selectEl.options[selectEl.selectedIndex];
+  label.textContent = opt ? opt.textContent : "";
+}
+
+function initSelectWraps() {
+  document.querySelectorAll(".select-wrap select").forEach((el) => {
+    syncSelectWrap(el);
+    el.addEventListener("change", () => syncSelectWrap(el));
+  });
+}
+
 async function init() {
   const savedTheme = localStorage.getItem(THEME_KEY) || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
@@ -1258,6 +1274,7 @@ async function init() {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
   bindEvents();
+  initSelectWraps();
   saveCart();
   renderStories();
   renderCalendar();

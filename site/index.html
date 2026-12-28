@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="topbar">
@@ -97,13 +97,19 @@
           <button class="btn-cart-mini" id="geoBtn" type="button" title="Ver tiendas cerca tuyo (a pie o envío)">
             📍 Mi ubicación
           </button>
-          <select id="zoneSelect" aria-label="Zona en Tucumán">
-            <option value="">Elegir zona</option>
-            <option value="centro">Centro SMT</option>
-            <option value="norte">Barrio Norte</option>
-            <option value="sur">Barrio Sur</option>
-            <option value="yb">Yerba Buena</option>
-          </select>
+          <div class="select-wrap">
+            <span class="select-trigger" aria-hidden="true">
+              <span class="select-label">Elegir zona</span>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+            <select id="zoneSelect" aria-label="Zona en Tucumán">
+              <option value="">Elegir zona</option>
+              <option value="centro">Centro SMT</option>
+              <option value="norte">Barrio Norte</option>
+              <option value="sur">Barrio Sur</option>
+              <option value="yb">Yerba Buena</option>
+            </select>
+          </div>
           <label class="toggle-chip">
             <input type="checkbox" id="onlyCompared" />
             <span>Comparados (2+)</span>
@@ -116,13 +122,19 @@
             <input type="checkbox" id="onlyCanasta" />
             <span>Canasta básica</span>
           </label>
-          <select id="sortSelect" aria-label="Ordenar">
-            <option value="popular">Más buscados + ahorro</option>
-            <option value="spread">Mayor ahorro</option>
-            <option value="unit_asc">Menor precio / kg o L</option>
-            <option value="discount">Mayor descuento</option>
-            <option value="price_asc">Menor precio</option>
-          </select>
+          <div class="select-wrap">
+            <span class="select-trigger" aria-hidden="true">
+              <span class="select-label">Más buscados + ahorro</span>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+            <select id="sortSelect" aria-label="Ordenar">
+              <option value="popular">Más buscados + ahorro</option>
+              <option value="spread">Mayor ahorro</option>
+              <option value="unit_asc">Menor precio / kg o L</option>
+              <option value="discount">Mayor descuento</option>
+              <option value="price_asc">Menor precio</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -227,12 +239,18 @@
           </label>
           <label>
             <span>Cuotas sin interés</span>
-            <select id="calcMonths">
-              <option value="3">3 cuotas</option>
-              <option value="6" selected>6 cuotas</option>
-              <option value="9">9 cuotas</option>
-              <option value="12">12 cuotas</option>
-            </select>
+            <div class="select-wrap">
+              <span class="select-trigger" aria-hidden="true">
+                <span class="select-label">6 cuotas</span>
+                <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+              <select id="calcMonths">
+                <option value="3">3 cuotas</option>
+                <option value="6" selected>6 cuotas</option>
+                <option value="9">9 cuotas</option>
+                <option value="12">12 cuotas</option>
+              </select>
+            </div>
           </label>
           <label>
             <span>Descuento contado (%)</span>
@@ -423,6 +441,6 @@
     </form>
   </div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
