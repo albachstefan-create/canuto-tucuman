@@ -1,3 +1,7 @@
 name = "canuto-tucuman"
 pages_build_output_dir = "site"
 compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "CANUTO_CLICKS"
+id = "a9c381795b85434d9d293215d0efed3e"
