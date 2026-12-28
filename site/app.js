@@ -119,6 +119,7 @@ const COUPONS = [
   { id: "naranjax", pct: 10, store: "Naranja X", headline: "-10% + Plan Z", desc: "Reintegros y 3 cuotas cero interés en tiendas adheridas.", action: "Simular -10%" },
   { id: "pedidosya", pct: 0, store: "PedidosYa SMT", headline: "Hasta -30% en comida", desc: "Promos de almuerzo/cena y envío gratis en locales de San Miguel de Tucumán.", url: "https://www.pedidosya.com.ar" },
   { id: "cines", pct: 0, store: "Cines Atlas / Cinemacenter", headline: "2x1 en entradas SMT", desc: "Beneficios 2x1 con Club Bonus, Macro y días de promo en Vía 24, Monteagudo y shoppings.", url: "https://www.cineatlasweb.com.ar" },
+  { id: "bus_tuc", pct: 0, store: "Buses desde Tucumán", headline: "3 a 6 cuotas s/int.", desc: "Banco Macro + MODO en Plataforma 10 (3 cuotas) y Naranja X en Central de Pasajes (hasta 6 cuotas).", url: "https://www.plataforma10.com.ar/" },
 ];
 
 const UTILITIES = [
@@ -684,6 +685,31 @@ function renderCoupons() {
       </div>
     `;
   }).join("");
+}
+
+function renderBusPanel() {
+  const panel = document.getElementById("busPanel");
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="fuel-card">
+      <span class="cal-badge">Terminal SMT · Larga distancia</span>
+      <h4>Rutas más buscadas desde Tucumán</h4>
+      <ul class="fuel-list">
+        <li><span><strong>Tucumán → Buenos Aires (Retiro / Dellepiane)</strong> · Flechabus, Veloz del Norte, Chevallier</span><a class="utility-link" href="https://www.plataforma10.com.ar/" target="_blank" rel="noopener noreferrer">Cotizar →</a></li>
+        <li><span><strong>Tucumán → Córdoba / Rosario</strong> · Frecuencia diaria y estudiantil</span><a class="utility-link" href="https://www.centraldepasajes.com.ar/" target="_blank" rel="noopener noreferrer">Cotizar →</a></li>
+        <li><span><strong>Tucumán → Salta / Jujuy / Termas</strong> · Escapadas NOA</span><a class="utility-link" href="https://www.plataforma10.com.ar/" target="_blank" rel="noopener noreferrer">Cotizar →</a></li>
+      </ul>
+    </div>
+    <div class="fuel-card">
+      <span class="cal-badge">Cuotas y promos en pasajes</span>
+      <h4>Cómo pagar menos tu pasaje desde Tucumán</h4>
+      <ul class="fuel-list">
+        <li><span><strong>Plataforma 10 + Banco Macro / MODO</strong></span><span class="fuel-price">3 cuotas s/int.</span></li>
+        <li><span><strong>Central de Pasajes + Naranja X</strong></span><span class="fuel-price">Hasta 6 cuotas</span></li>
+        <li><span><strong>Comparar antes con la calculadora</strong> · Usá #calculadora-cuotas</span><a class="utility-link" href="#calculadora-cuotas">Simular →</a></li>
+      </ul>
+    </div>
+  `;
 }
 
 function renderFuelPanel() {
@@ -1344,6 +1370,7 @@ async function init() {
   renderCalendar();
   renderCoupons();
   renderUtilities();
+  renderBusPanel();
   renderFlyers();
   renderShippingSection();
   renderEventsGrid();
