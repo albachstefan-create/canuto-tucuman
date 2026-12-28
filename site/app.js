@@ -329,7 +329,7 @@ function renderDealCard(p) {
         ${compareBlock}
         ${altBox}
         <div class="deal-actions">
-          <a class="btn-offer" data-track-click="${escapeHtml(p.id)}" href="${escapeHtml(bestOffer.url)}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+          <button class="btn-offer" data-open-deal="${escapeHtml(p.id)}" type="button">Ver detalle</button>
           <button class="btn-cart-mini ${inCart ? "in-cart" : ""}" data-cart-toggle="${escapeHtml(p.id)}" type="button">
             ${inCart ? "En changuito" : "+ Changuito"}
           </button>
@@ -694,6 +694,87 @@ function renderEventsGrid() {
   `).join("");
 }
 
+function openDealModal(productId) {
+  const p = state.catalog?.products.find((x) => x.id === productId);
+  if (!p) return;
+  recordClick(p.id);
+  const url = new URL(window.location.href);
+  url.searchParams.set("p", p.id);
+  window.history.replaceState({}, "", url.toString());
+
+  document.getElementById("dealModalTitle").textContent = p.name;
+  document.getElementById("dealModalSub").textContent = `${p.offers[0].store_name} · ${p.store_count} tienda${p.store_count > 1 ? "s" : ""}`;
+
+  const rows = p.offers.map((o, idx) => {
+    const meta = STORE_META[o.store_id] || { abbr: o.store_name.slice(0, 3).toUpperCase(), bg: "#334155" };
+    return `
+      <a class="store-compare-row ${idx === 0 && p.store_count > 1 ? "is-best" : ""}" href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="store-compare-left">
+          <span class="store-chip-logo" style="background:${meta.bg}">${escapeHtml(meta.abbr)}</span>
+          <strong>${escapeHtml(o.store_name)}${idx === 0 ? " · Mejor" : ""}</strong>
+        </span>
+        <span class="store-compare-price">${formatARS(applyPromo(o.price))} · Ir →</span>
+      </a>
+    `;
+  }).join("");
+
+  const shareUrl = `${window.location.origin}${window.location.pathname}?p=${encodeURIComponent(p.id)}`;
+  const waMsg = encodeURIComponent(`Mirá este precio en Canuto Tucumán: ${p.name} a ${formatARS(applyPromo(p.best_price))} -> ${shareUrl}`);
+
+  document.getElementById("dealModalBody").innerHTML = `
+    ${p.image ? `<div style="text-align:center;background:#fff;border-radius:8px;padding:12px;"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" style="max-height:180px;object-fit:contain;" /></div>` : ""}
+    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+      <span class="deal-price">${formatARS(applyPromo(p.best_price))}</span>
+      ${p.list_max > p.best_price ? `<span class="deal-old">${formatARS(p.list_max)}</span>` : ""}
+      ${p.spread_ars > 0 ? `<span class="deal-save">Ahorrás ${formatARS(p.spread_ars)}</span>` : ""}
+    </div>
+    <div class="store-compare-list">${rows}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cart-btn" id="copyDealLinkBtn" data-copy-url="${escapeHtml(shareUrl)}" type="button">Copiar link del deal</button>
+      <a class="btn-offer" style="flex:0;padding:0 14px;" href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a>
+    </div>
+  `;
+
+  document.getElementById("dealBackdrop").hidden = false;
+  document.getElementById("dealModal").hidden = false;
+}
+
+function closeDealModal() {
+  document.getElementById("dealBackdrop").hidden = true;
+  document.getElementById("dealModal").hidden = true;
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("p")) {
+    url.searchParams.delete("p");
+    window.history.replaceState({}, "", url.toString());
+  }
+}
+
+function renderCuotasCalc() {
+  const price = Number(document.getElementById("calcPrice")?.value || 0);
+  const months = Number(document.getElementById("calcMonths")?.value || 6);
+  const cashDisc = Number(document.getElementById("calcCashDisc")?.value || 0);
+  const infMonthly = Number(document.getElementById("calcInf")?.value || 0) / 100;
+  const out = document.getElementById("calcResult");
+  if (!out || price <= 0) return;
+
+  const cashPrice = price * (1 - cashDisc / 100);
+  const cuota = price / months;
+  let pvCuotas = 0;
+  for (let m = 1; m <= months; m++) {
+    pvCuotas += cuota / Math.pow(1 + infMonthly, m);
+  }
+
+  const diff = Math.abs(cashPrice - pvCuotas);
+  const winner = pvCuotas < cashPrice
+    ? `Conviene <strong>${months} cuotas sin interés</strong> de ${formatARS(cuota)}`
+    : `Conviene <strong>Contado</strong> a ${formatARS(cashPrice)}`;
+
+  out.innerHTML = `
+    <p style="margin:0 0 4px;">${winner} (ahorro real estimado: <strong>${formatARS(diff)}</strong>)</p>
+    <p style="margin:0;font-size:12px;color:var(--text-secondary);">Contado: ${formatARS(cashPrice)} · Valor presente real de ${months} cuotas (${(infMonthly * 100).toFixed(1)}% inf. mensual): ${formatARS(pvCuotas)}</p>
+  `;
+}
+
 function renderCommunitySources() {
   const grid = document.getElementById("communityGrid");
   const list = state.catalog.community_sources || [];
@@ -925,6 +1006,12 @@ function bindEvents() {
     renderProducts();
   });
 
+  document.getElementById("closeDealBtn").addEventListener("click", closeDealModal);
+  document.getElementById("dealBackdrop").addEventListener("click", closeDealModal);
+  ["calcPrice", "calcMonths", "calcCashDisc", "calcInf"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", renderCuotasCalc);
+  });
+
   document.getElementById("alertsBtn").addEventListener("click", async () => {
     if (!("Notification" in window)) {
       window.open("https://t.me/canutotucuman", "_blank", "noopener,noreferrer");
@@ -1147,6 +1234,18 @@ function bindEvents() {
       renderStories();
       renderProducts();
       document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const openDealBtn = e.target.closest("[data-open-deal]");
+    if (openDealBtn) {
+      openDealModal(openDealBtn.dataset.openDeal);
+      return;
+    }
+
+    const copyDealBtn = e.target.closest("[data-copy-url]");
+    if (copyDealBtn) {
+      navigator.clipboard?.writeText(copyDealBtn.dataset.copyUrl).then(() => showToast("Link del deal copiado"));
     }
   });
 }
@@ -1167,6 +1266,7 @@ async function init() {
   renderFlyers();
   renderShippingSection();
   renderEventsGrid();
+  renderCuotasCalc();
   try {
     const resp = await fetch(`data/catalog.json?v=${Date.now()}`);
     state.catalog = await resp.json();
@@ -1176,6 +1276,8 @@ async function init() {
     renderFuelPanel();
     renderCommunitySources();
     syncGlobalClicks();
+    const initialDeal = new URLSearchParams(window.location.search).get("p");
+    if (initialDeal) openDealModal(initialDeal);
   } catch (err) {
     document.getElementById("productGrid").innerHTML = `<div class="empty-state">Error cargando catalog.json.</div>`;
     console.error(err);

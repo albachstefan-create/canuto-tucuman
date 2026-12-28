@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="topbar">
@@ -211,6 +211,42 @@
       <div class="shipping-grid" id="shippingGrid"></div>
     </section>
 
+    <!-- Section 5.7: Calculadora Cuotas sin interés vs. Contado -->
+    <section class="section-block" id="calculadora-cuotas">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Miniapp Argentina</p>
+          <h2>Calculadora: ¿Cuotas sin interés o Contado?</h2>
+        </div>
+      </div>
+      <div class="calc-card">
+        <div class="calc-inputs">
+          <label>
+            <span>Precio de lista ($)</span>
+            <input type="number" id="calcPrice" value="500000" min="1000" step="1000" />
+          </label>
+          <label>
+            <span>Cuotas sin interés</span>
+            <select id="calcMonths">
+              <option value="3">3 cuotas</option>
+              <option value="6" selected>6 cuotas</option>
+              <option value="9">9 cuotas</option>
+              <option value="12">12 cuotas</option>
+            </select>
+          </label>
+          <label>
+            <span>Descuento contado (%)</span>
+            <input type="number" id="calcCashDisc" value="10" min="0" max="60" step="1" />
+          </label>
+          <label>
+            <span>Inflación mensual est. (%)</span>
+            <input type="number" id="calcInf" value="3" min="0" max="30" step="0.5" />
+          </label>
+        </div>
+        <div class="calc-result" id="calcResult"></div>
+      </div>
+    </section>
+
     <!-- Section 5.8: Eventos de Argentina & Radar Anti-Inflado -->
     <section class="section-block" id="eventos">
       <div class="section-head-row">
@@ -343,6 +379,21 @@
     </div>
   </footer>
 
+  <!-- Deal Detail Modal (?p=<id>) -->
+  <div class="modal-backdrop" id="dealBackdrop" hidden></div>
+  <div class="deal-modal" id="dealModal" role="dialog" aria-labelledby="dealModalTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3 id="dealModalTitle">Detalle de oferta</h3>
+        <p id="dealModalSub">Canuto Tucumán</p>
+      </div>
+      <button class="close-btn" id="closeDealBtn" type="button" aria-label="Cerrar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="deal-modal-body" id="dealModalBody"></div>
+  </div>
+
   <!-- B2B Lead Modal -->
   <div class="modal-backdrop" id="b2bBackdrop" hidden></div>
   <div class="tip-modal" id="b2bModal" role="dialog" aria-labelledby="b2bModalTitle" hidden>
@@ -372,6 +423,6 @@
     </form>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
