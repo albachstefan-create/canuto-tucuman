@@ -92,6 +92,7 @@ const STORE_META = {
   cuspide: { abbr: "CSP", bg: "#b91c1c", ship: 5500, freeMin: 90000, pickupFree: false },
   sbs: { abbr: "SBS", bg: "#1d4ed8", ship: 5500, freeMin: 95000, pickupFree: false },
   kelediciones: { abbr: "KEL", bg: "#0f766e", ship: 5900, freeMin: 100000, pickupFree: false },
+  norauto: { abbr: "NOR", bg: "#1d4ed8", ship: 6500, freeMin: 180000, pickupFree: false },
 };
 
 const STORIES = [
@@ -105,6 +106,7 @@ const STORIES = [
   { id: "utiles", label: "Útiles", search: "cuaderno", svg: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
   { id: "libros", label: "Libros", svg: `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>` },
   { id: "construccion", label: "Corralones", svg: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>` },
+  { id: "auto", label: "Auto", svg: `<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>` },
   { id: "nafta", label: "Nafta", scroll: "#utilidad", svg: `<path d="M3 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M13 10h4l2 2v7a2 2 0 0 1-2 2h-1"/><path d="M6 7h4"/>` },
   { id: "comida", label: "Comida", scroll: "#utilidad", svg: `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>` },
   { id: "viajes", label: "Viajes", scroll: "#utilidad", svg: `<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>` },

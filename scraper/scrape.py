@@ -259,6 +259,13 @@ STORES = {
         "local_note": "Libros en inglés y literatura · Envío a Tucumán",
         "category": "libros",
     },
+    "norauto": {
+        "name": "Norauto",
+        "type": "vtex",
+        "base_url": "https://www.norauto.com.ar",
+        "local_note": "Neumáticos, baterías y auto · Cuotas sin interés y envío",
+        "category": "auto",
+    },
 }
 
 CATEGORY_QUERIES = {
@@ -287,6 +294,9 @@ CATEGORY_QUERIES = {
     "libros": [
         "habitos atomicos", "harry potter", "padre rico",
         "ingles", "python", "psicologia",
+    ],
+    "auto": [
+        "neumatico", "bateria auto", "aceite motor", "hidrolavadora", "escobilla",
     ],
 }
 
@@ -913,6 +923,7 @@ def scrape_gog_freebies() -> list:
 def main():
     tasks = []
     panales_stores = ("carrefour", "vea", "jumbo", "masonline", "portal_express", "farmaciasdelpueblo", "farmacity")
+    auto_stores = ("carrefour", "easy")
     for store_id, store in STORES.items():
         if store["type"] not in ("vtex", "woo"):
             continue
@@ -922,6 +933,9 @@ def main():
         if store_id in panales_stores:
             for q in CATEGORY_QUERIES["panales"]:
                 tasks.append((store_id, store, q, "panales"))
+        if store_id in auto_stores:
+            for q in CATEGORY_QUERIES["auto"]:
+                tasks.append((store_id, store, q, "auto"))
 
     all_offers = load_flyer_offers() + scrape_epic_freebies() + scrape_steam_specials() + scrape_gog_freebies()
     with ThreadPoolExecutor(max_workers=10) as pool:
