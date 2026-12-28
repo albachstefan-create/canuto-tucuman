@@ -161,6 +161,41 @@ STORES = {
         "local_note": "Envío a Tucumán",
         "category": "farmacias",
     },
+    "pigmento": {
+        "name": "Pigmento",
+        "type": "vtex",
+        "base_url": "https://www.perfumeriaspigmento.com.ar",
+        "local_note": "Perfumería y skin care · Envío a Tucumán",
+        "category": "farmacias",
+    },
+    "simplicity": {
+        "name": "Simplicity",
+        "type": "vtex",
+        "base_url": "https://www.simplicity.com.ar",
+        "local_note": "Farmacia, belleza y hogar · Envío a Tucumán",
+        "category": "farmacias",
+    },
+    "sporting": {
+        "name": "Sporting",
+        "type": "vtex",
+        "base_url": "https://www.sporting.com.ar",
+        "local_note": "Cadena nacida en Tucumán · Sucursales en SMT y YB",
+        "category": "deportes",
+    },
+    "sportline": {
+        "name": "Sportline",
+        "type": "vtex",
+        "base_url": "https://www.sportline.com.ar",
+        "local_note": "Zapatillas y deportes · Sucursales en SMT",
+        "category": "deportes",
+    },
+    "arredo": {
+        "name": "Arredo",
+        "type": "vtex",
+        "base_url": "https://www.arredo.com.ar",
+        "local_note": "Blanco y hogar · Sucursales en SMT y Yerba Buena",
+        "category": "hogar",
+    },
     "samsung_ar": {
         "name": "Samsung Argentina",
         "type": "vtex",
@@ -207,10 +242,18 @@ CATEGORY_QUERIES = {
         "protector solar", "la roche posay", "eucerin", "crema hidratante", "shampoo",
         "serum", "oleo capilar", "citrato de magnesio", "whey protein", "creatina",
     ],
+    "deportes": [
+        "zapatillas adidas", "zapatillas nike", "zapatillas topper",
+        "zapatillas puma", "botines", "mochila deportiva",
+    ],
+    "hogar": [
+        "sabanas", "acolchado", "toalla", "almohada",
+    ],
 }
 
 SMT_PICKUP_STORES = {
     "maxihogar", "castillo", "fravega", "cetrogar", "naldo", "oncity",
+    "sporting", "sportline", "arredo",
     "vea", "carrefour", "jumbo",
     "masonline", "portal_express", "capo", "gomezpardo", "easy",
     "giacosaycia", "farmaciasdelpueblo", "juleriaque", "mercadolibre_tucuman",

@@ -25,6 +25,9 @@ const STORE_COORDS = {
   cetrogar: [{ lat: -26.8294, lon: -65.2042 }, { lat: -26.8220, lon: -65.2350 }],
   naldo: [{ lat: -26.8282, lon: -65.2052 }],
   oncity: [{ lat: -26.8302, lon: -65.2036 }],
+  sporting: [{ lat: -26.8298, lon: -65.2035 }, { lat: -26.8155, lon: -65.2885 }],
+  sportline: [{ lat: -26.8292, lon: -65.2044 }],
+  arredo: [{ lat: -26.8286, lon: -65.2038 }, { lat: -26.8152, lon: -65.2892 }],
   easy: [{ lat: -26.8150, lon: -65.2890 }],
   giacosaycia: [{ lat: -26.8260, lon: -65.2200 }],
   farmaciasdelpueblo: [{ lat: -26.8295, lon: -65.2040 }, { lat: -26.8190, lon: -65.2050 }],
@@ -78,6 +81,11 @@ const STORE_META = {
   farmaciasdelpueblo: { abbr: "FDP", bg: "#047857", ship: 2800, freeMin: 40000, pickupFree: true },
   juleriaque: { abbr: "JUL", bg: "#be185d", ship: 3500, freeMin: 80000, pickupFree: true },
   farmacity: { abbr: "FMC", bg: "#ea580c", ship: 4200, freeMin: 60000, pickupFree: false },
+  pigmento: { abbr: "PIG", bg: "#db2777", ship: 4500, freeMin: 75000, pickupFree: false },
+  simplicity: { abbr: "SMP", bg: "#9333ea", ship: 4200, freeMin: 60000, pickupFree: false },
+  sporting: { abbr: "SPT", bg: "#dc2626", ship: 6500, freeMin: 140000, pickupFree: true },
+  sportline: { abbr: "SPL", bg: "#0f172a", ship: 6500, freeMin: 150000, pickupFree: true },
+  arredo: { abbr: "ARR", bg: "#0d9488", ship: 5900, freeMin: 120000, pickupFree: true },
   epic_ar: { abbr: "EPC", bg: "#111827", ship: 0, freeMin: 0, pickupFree: false },
 };
 
@@ -85,6 +93,8 @@ const STORIES = [
   { id: "all", label: "Todas", svg: `<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>` },
   { id: "supermercados", label: "Supermercados", svg: `<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>` },
   { id: "electro", label: "Electro", svg: `<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/>` },
+  { id: "deportes", label: "Deportes", svg: `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>` },
+  { id: "hogar", label: "Hogar", svg: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>` },
   { id: "farmacias", label: "Farmacias", svg: `<path d="M12 5v14"/><path d="M5 12h14"/>` },
   { id: "panales", label: "Pañales", svg: `<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>` },
   { id: "utiles", label: "Útiles", search: "cuaderno", svg: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
@@ -105,13 +115,17 @@ const COUPONS = [
   { id: "sol", pct: 15, store: "Tarjeta Sol", headline: "-15% local Tucumán", desc: "Descuentos y financiación en comercios y casas de electro de San Miguel de Tucumán.", action: "Simular -15%" },
   { id: "sucredito", pct: 15, store: "Sucredito", headline: "-15% en comercios", desc: "Beneficios semanales en supermercados, farmacias y corralones tucumanos.", action: "Simular -15%" },
   { id: "naranjax", pct: 10, store: "Naranja X", headline: "-10% + Plan Z", desc: "Reintegros y 3 cuotas cero interés en tiendas adheridas.", action: "Simular -10%" },
+  { id: "pedidosya", pct: 0, store: "PedidosYa SMT", headline: "Hasta -30% en comida", desc: "Promos de almuerzo/cena y envío gratis en locales de San Miguel de Tucumán.", url: "https://www.pedidosya.com.ar" },
+  { id: "cines", pct: 0, store: "Cines Atlas / Cinemacenter", headline: "2x1 en entradas SMT", desc: "Beneficios 2x1 con Club Bonus, Macro y días de promo en Vía 24, Monteagudo y shoppings.", url: "https://www.cineatlasweb.com.ar" },
 ];
 
 const UTILITIES = [
-  { tag: "Nafta y GNC", title: "Descuentos en combustible en Tucumán", desc: "YPF Serviclub (lunes/viernes con app), Shell Box, Axion ON y reintegros con MODO / Banco Macro.", url: "https://www.ypf.com/serviclub" },
-  { tag: "Comida en SMT", title: "PedidosYa y Rappi Tucumán", desc: "Promos de almuerzo, envíos gratis con suscripción y reintegros con billeteras virtuales.", url: "https://www.pedidosya.com.ar" },
+  { tag: "Nafta y GNC", title: "Descuentos en combustible en SMT", desc: "YPF Serviclub (lunes/viernes con app), Shell Box, Axion ON y reintegros con MODO / Banco Macro.", url: "https://www.ypf.com/serviclub" },
+  { tag: "Comida en SMT", title: "PedidosYa y Rappi Tucumán", desc: "Promos de almuerzo/cena en Barrio Norte, Centro y Yerba Buena + reintegros con billeteras virtuales.", url: "https://www.pedidosya.com.ar" },
+  { tag: "Mayoristas SMT", title: "Maxiconsumo, Diarco, Libertad y Mercofrut", desc: "Compra por bulto cerrado en aceite, yerba, azúcar y precios semanales de frutas y verduras en Circunvalación.", url: "#canasta" },
+  { tag: "Cines en SMT", title: "Cines Atlas y Cinemacenter 2x1", desc: "Entradas 2x1 en Vía 24, Monteagudo y Yerba Buena con tarjetas bancarias, Personal Pay y Club Bonus.", url: "https://www.cineatlasweb.com.ar" },
   { tag: "Viajes desde TUC", title: "Vuelos baratos desde Tucumán", desc: "Compará promos y cuotas de Flybondi, JetSMART y Aerolíneas Argentinas saliendo desde Benjamín Matienzo.", url: "https://www.turismocity.com.ar/vuelos-desde-TUC" },
-  { tag: "Cumpleaños", title: "Beneficios gratis en tu cumpleaños", desc: "2x1 en entradas de cine, café o postre gratis en cadenas adheridas presentando tu DNI en tu semana.", url: "#cupones" },
+  { tag: "Cumpleaños", title: "Beneficios gratis en tu cumpleaños en SMT", desc: "Café Martínez, Havanna, Cines Atlas y Farmacity en San Miguel de Tucumán presentando DNI.", url: "guias/cumpleanos-gratis-tucuman.html" },
   { tag: "Ocio y Gaming", title: "Juegos gratis de la semana (Epic Games)", desc: "Reclamá los títulos gratuitos semanales para PC en Argentina antes de que venzan.", url: "https://store.epicgames.com/es-ES/free-games" },
 ];
 
@@ -831,6 +845,8 @@ function renderShippingSection() {
     { id: "capo", name: "Autoservicio Capo", delivery: "No (solo compra presencial en sucursal)" },
     { id: "farmaciasdelpueblo", name: "Farmacias del Pueblo", delivery: "Sí, envío en San Miguel de Tucumán" },
     { id: "mercadolibre_tucuman", name: "Mercado Libre (Retiro Tucumán)", delivery: "Acordar retiro gratis o motomensajería" },
+    { id: "sporting", name: "Sporting Tucumán", delivery: "Sí, envío y retiro gratis en SMT / YB" },
+    { id: "arredo", name: "Arredo Tucumán", delivery: "Sí, envío y retiro gratis en SMT / YB" },
   ];
 
   grid.innerHTML = list.map((item) => {
