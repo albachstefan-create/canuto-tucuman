@@ -165,6 +165,28 @@ function recordClick(productId) {
   if (!productId) return;
   state.clicks[productId] = (state.clicks[productId] || 0) + 1;
   localStorage.setItem(CLICKS_KEY, JSON.stringify(state.clicks));
+  fetch("/api/clicks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: productId }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
+async function syncGlobalClicks() {
+  try {
+    const resp = await fetch("/api/clicks", { cache: "no-store" });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    if (data && data.clicks && typeof data.clicks === "object") {
+      for (const [id, count] of Object.entries(data.clicks)) {
+        state.clicks[id] = Math.max(Number(state.clicks[id]) || 0, Number(count) || 0);
+      }
+      renderProducts();
+    }
+  } catch {
+    // Static fallback (localhost / GitHub Pages)
+  }
 }
 
 function loadJson(key, fallback) {
@@ -1099,6 +1121,7 @@ async function init() {
     renderSamsungSection();
     renderFuelPanel();
     renderCommunitySources();
+    syncGlobalClicks();
   } catch (err) {
     document.getElementById("productGrid").innerHTML = `<div class="empty-state">Error cargando catalog.json.</div>`;
     console.error(err);
