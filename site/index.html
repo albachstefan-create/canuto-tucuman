@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header class="topbar">
@@ -33,9 +33,9 @@
         </a>
         <nav class="main-nav" aria-label="Secciones principales">
           <a href="#ofertas">Ofertas</a>
+          <a href="#eventos">Eventos AR</a>
           <a href="#calendario">Hoy toca</a>
-          <a href="#canasta-mercofrut">Canasta y Mercofrut</a>
-          <a href="#cupones">Cupones</a>
+          <a href="#guias">Guías</a>
           <a href="#folletos">Folletos</a>
         </nav>
       </div>
@@ -54,6 +54,9 @@
       </div>
 
       <div class="topbar-actions">
+        <button class="btn-cart-mini" id="alertsBtn" type="button" title="Activar alertas de ofertas" aria-label="Activar alertas">
+          🔔
+        </button>
         <button class="btn-cart-mini" id="themeToggleBtn" type="button" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
           🌙
         </button>
@@ -208,6 +211,51 @@
       <div class="shipping-grid" id="shippingGrid"></div>
     </section>
 
+    <!-- Section 5.8: Eventos de Argentina & Radar Anti-Inflado -->
+    <section class="section-block" id="eventos">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Calendario anual y verificación de precios</p>
+          <h2>Eventos de Argentina y Radar Anti-Inflado</h2>
+        </div>
+        <label class="toggle-chip">
+          <input type="checkbox" id="onlyRealDeals" />
+          <span>Solo ofertas reales verificadas</span>
+        </label>
+      </div>
+      <div class="utility-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- Section 5.9: Guías de Ahorro (SEO / The Canuto Times) -->
+    <section class="section-block" id="guias">
+      <div class="section-head-row">
+        <div>
+          <p class="section-eyebrow">Guías Canuto</p>
+          <h2>Guías de ahorro en Tucumán</h2>
+        </div>
+      </div>
+      <div class="utility-grid">
+        <div class="utility-card">
+          <span class="utility-tag">Cumpleaños</span>
+          <h3>Qué pedir gratis en tu cumpleaños en Tucumán</h3>
+          <p>Cafés, entradas 2x1 y cupones de descuento en farmacias y locales de SMT.</p>
+          <a class="utility-link" href="guias/cumpleanos-gratis-tucuman.html">Leer guía →</a>
+        </div>
+        <div class="utility-card">
+          <span class="utility-tag">Combustibles</span>
+          <h3>Dónde cargar nafta y GNC más barato en SMT</h3>
+          <p>Ranking diario oficial de surtidores y cómo combinar App YPF, MODO y bancos.</p>
+          <a class="utility-link" href="guias/nafta-barata-tucuman.html">Leer guía →</a>
+        </div>
+        <div class="utility-card">
+          <span class="utility-tag">Bancos y Billeteras</span>
+          <h3>Qué banco da descuento hoy en Tucumán</h3>
+          <p>Cómo usar Banco Macro, MODO, Tarjeta Sol y Sucredito sin caer en precios inflados.</p>
+          <a class="utility-link" href="guias/descuentos-bancarios-tucuman.html">Leer guía →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 6: Fuentes y Comunidades de Ofertas -->
     <section class="section-block" id="comunidades">
       <div class="section-head-row">
@@ -324,6 +372,6 @@
     </form>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

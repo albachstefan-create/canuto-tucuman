@@ -149,6 +149,7 @@ const state = {
   onlyCompared: false,
   onlySmtPickup: false,
   onlyCanasta: false,
+  onlyRealDeals: false,
   cartPickupOnly: false,
   selectedDay: JS_DAY_TO_KEY[new Date().getDay()],
   storeFilter: "all",
@@ -498,6 +499,7 @@ function getFilteredProducts() {
     if (state.onlyCompared && p.store_count < 2) return false;
     if (state.onlySmtPickup && !p.pickup_smt) return false;
     if (state.onlyCanasta && !p.is_canasta) return false;
+    if (state.onlyRealDeals && p.price_trend !== "min_14d" && p.spread_ars <= 0) return false;
     if (state.storeFilter !== "all" && !p.offers.some((o) => o.store_id === state.storeFilter)) return false;
     if (q) {
       const hay = `${p.name} ${p.brand} ${p.offers.map((o) => o.store_name).join(" ")}`.toLowerCase();
@@ -669,6 +671,25 @@ function renderUtilities() {
       <h3>${escapeHtml(u.title)}</h3>
       <p>${escapeHtml(u.desc)}</p>
       <a class="utility-link" href="${escapeHtml(u.url)}" ${u.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>Explorar →</a>
+    </div>
+  `).join("");
+}
+
+const AR_EVENTS = [
+  { tag: "Febrero / Marzo", title: "Vuelta al Cole Tucumán", desc: "Útiles, mochilas, cuadernos y zapatillas escolares comparadas en SMT.", search: "cuaderno" },
+  { tag: "Mayo", title: "Hot Sale Argentina", desc: "Radar anti-inflado: verificamos con el historial de 14 días si el descuento es real.", cat: "electro" },
+  { tag: "Agosto", title: "Día del Niño", desc: "Pañales, tecnología, juegos y regalos con retiro sin envío en Tucumán.", cat: "panales" },
+  { tag: "Noviembre", title: "CyberMonday", desc: "Comparación en vivo entre Samsung, Mercado Libre, Frávega, Maxihogar y Castillo.", cat: "electro" },
+];
+
+function renderEventsGrid() {
+  const grid = document.getElementById("eventsGrid");
+  grid.innerHTML = AR_EVENTS.map((ev) => `
+    <div class="utility-card">
+      <span class="utility-tag">${escapeHtml(ev.tag)}</span>
+      <h3>${escapeHtml(ev.title)}</h3>
+      <p>${escapeHtml(ev.desc)}</p>
+      <button class="coupon-btn" data-event-cat="${ev.cat || ""}" data-event-search="${ev.search || ""}" type="button">Ver productos del rubro →</button>
     </div>
   `).join("");
 }
@@ -904,6 +925,26 @@ function bindEvents() {
     renderProducts();
   });
 
+  document.getElementById("alertsBtn").addEventListener("click", async () => {
+    if (!("Notification" in window)) {
+      window.open("https://t.me/canutotucuman", "_blank", "noopener,noreferrer");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      showToast("Alertas activadas · También seguinos en @canutotucuman");
+    } else {
+      showToast("Sumate a Telegram @canutotucuman para recibir alertas diarias");
+    }
+  });
+
+  document.getElementById("onlyRealDeals").addEventListener("change", (e) => {
+    state.onlyRealDeals = e.target.checked;
+    state.pageLimit = 24;
+    renderProducts();
+    document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
+  });
+
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
@@ -1094,6 +1135,18 @@ function bindEvents() {
       const id = storyPngBtn.dataset.storyPng;
       const prod = state.catalog.products.find((x) => x.id === id);
       if (prod) generateStoryPng(prod);
+      return;
+    }
+
+    const evBtn = e.target.closest("[data-event-cat]");
+    if (evBtn) {
+      state.category = evBtn.dataset.eventCat || "all";
+      state.search = evBtn.dataset.eventSearch || "";
+      document.getElementById("searchInput").value = state.search;
+      state.pageLimit = 24;
+      renderStories();
+      renderProducts();
+      document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
     }
   });
 }
@@ -1113,6 +1166,7 @@ async function init() {
   renderUtilities();
   renderFlyers();
   renderShippingSection();
+  renderEventsGrid();
   try {
     const resp = await fetch(`data/catalog.json?v=${Date.now()}`);
     state.catalog = await resp.json();
