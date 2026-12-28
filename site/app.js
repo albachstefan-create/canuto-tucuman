@@ -291,7 +291,7 @@ function renderDealCard(p) {
   const unitLine = p.unit_price && p.unit_label
     ? `<span class="deal-unit">(${formatARS(applyPromo(p.unit_price))} / ${p.unit_label})</span>`
     : "";
-  const isFreeNacional = p.free_shipping || best.store_id === "mercadolibre_nacional" || best.store_id === "samsung_ar";
+  const isFreeNacional = p.free_shipping || bestOffer?.store_id === "mercadolibre_nacional" || bestOffer?.store_id === "samsung_ar";
   const pickupLine = p.pickup_smt
     ? `<p class="deal-pickup is-smt">Retiro en SMT (sin envío)</p>`
     : isFreeNacional
